@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<!-- Mirrored from tesla.developerplug.com/ by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 30 Jun 2026 11:10:55 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="H0YLeIdQ9yp26PQBGgraeBBB0j0zKll1IHYpgim2">
+        <meta property="og:site_name" content="index.html" />
+        <meta property="og:url" content="index.html" />
+        <meta name="Developer" content="Tesla Drives &amp; Investment" />
+        <title>Tesla Drives &amp; Investment</title>
+
+        <!-- Favicon -->
+                    <link rel="icon" type="image/x-icon" href="storage/settings/nD0jqatt0igD7oF7VC4CdsckD2tbSAV47lXUHebb.png">
+        
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.bunny.net/">
+        <link href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700&amp;display=swap" rel="stylesheet" />
+
+        <!-- Lucide Icons -->
+        <script src="../unpkg.com/lucide%401.22.0/dist/umd/lucide.js"></script>
+
+        <!-- Scripts -->
+        <link rel="preload" as="style" href="build/assets/app-BUT93izI.css" /><link rel="modulepreload" href="build/assets/app-BP_vKhKL.js" /><link rel="stylesheet" href="build/assets/app-BUT93izI.css" /><script type="module" src="build/assets/app-BP_vKhKL.js"></script>        
+        <script>
+            // Initialize theme based on system preference
+            function initTheme() {
+                const savedTheme = localStorage.getItem('theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                
+                if (savedTheme) {
+                    // Use saved preference
+                    if (savedTheme === 'dark') {
+                        document.documentElement.classList.add('dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                    }
+                } else {
+                    // Use system preference
+                    if (prefersDark) {
+                        document.documentElement.classList.add('dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                    }
+                }
+            }
+            initTheme();
+            
+            // Listen for system theme changes
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                if (!localStorage.getItem('theme')) {
+                    if (e.matches) {
+                        document.documentElement.classList.add('dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                    }
+                }
+            });
+        </script>
+    </head>
+   <body class="font-sans antialiased bg-white text-black">
+    <!-- Top Navigation (Dashboard-style) -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-blue-600 border-b border-blue-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                                                    <img src="storage/settings/hhb7Yj6zdj7QzEXWiKRVvkjJznru8eGnB5wKm2Ue.svg" alt="Tesla Drives &amp; Investment" class="h-6 w-auto filter brightness-0 invert">
+                                            </a>
+                </div>
+
+                <!-- Primary Nav -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="cars.html" class="text-sm font-medium text-white hover:text-gray-200">Inventory</a>
+                    <a href="login.html" class="text-sm font-medium text-white hover:text-gray-200">Invest</a>
+                    <a href="login.html" class="text-sm font-medium text-white hover:text-gray-200">Stocks</a>
+                    <a href="login.html" class="text-sm font-medium text-white hover:text-gray-200">Portfolio</a>
+                </div>
+
+                <!-- Right Side -->
+                <div class="flex items-center space-x-2">
+                                            <a href="login.html" class="text-sm font-medium text-white hover:text-gray-200 px-3 py-2">Account</a>
+                    
+                    <!-- Mobile menu button -->
+                    <button type="button" class="md:hidden p-2 text-white hover:text-gray-200 rounded-md hover:bg-blue-700" id="mobile-menu-button">
+                        <span class="sr-only">Open menu</span>
+                        <i data-lucide="menu" class="w-5 h-5" id="menu-icon"></i>
+                        <i data-lucide="x" class="w-5 h-5 hidden" id="close-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-blue-600 border-t border-blue-700" id="mobile-menu">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="cars.html" class="block px-3 py-2 text-sm font-medium text-white hover:bg-blue-700 rounded">Inventory</a>
+                <a href="login.html" class="block px-3 py-2 text-sm font-medium text-white hover:bg-blue-700 rounded">Invest</a>
+                <a href="login.html" class="block px-3 py-2 text-sm font-medium text-white hover:bg-blue-700 rounded">Stocks</a>
+                <a href="login.html" class="block px-3 py-2 text-sm font-medium text-white hover:bg-blue-700 rounded">Portfolio</a>
+                                    <div class="border-t border-blue-700 mt-2 pt-2">
+                        <a href="login.html" class="block px-3 py-2 text-sm font-medium text-white hover:bg-blue-700 rounded">Account</a>
+                    </div>
+                            </div>
+        </div>
+    </nav>
+        <!-- Flash Messages (Dashboard-style) -->
+        <div class="pt-16">
+                                                        </div>
+
+        <!-- Main Content -->
+        <main>
+            <div class="bg-gradient-to-br from-blue-700 via-blue-800 to-blue-900">
+  <header class="relative overflow-hidden bg-gradient-to-br from-blue-700 via-blue-800 to-blue-900 text-white">
+    <svg class="absolute inset-0 opacity-[0.06] z-0 pointer-events-none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#grid)" />
+    </svg>
+
+    <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+      <img
+        src="images/tesla-hero.jpg"
+        alt=""
+        class="h-full w-full object-cover opacity-30 mix-blend-lighten"
+        loading="eager"
+        decoding="async"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-blue-900/80 via-blue-800/70 to-blue-900/90"></div>
+    </div>
+
+    <div class="relative z-10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">
+              Invest. Trade. Drive.
+            </h1>
+            <p class="mt-4 max-w-xl text-base text-blue-100 dark:text-blue-200 sm:text-lg">
+              All-in-one platform for crypto wallet funding, automated investments, live stocks, and premium EV inventory.
+            </p>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="login.html"
+                class="inline-flex items-center rounded-md bg-white px-5 py-3 text-sm font-medium text-black shadow-sm transition hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              >
+                <i data-lucide="trending-up" class="mr-2 h-4 w-4" aria-hidden="true"></i>
+                Start Investing
+              </a>
+              <a
+                href="login.html"
+                class="inline-flex items-center rounded-md border border-white/20 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              >
+                <i data-lucide="bar-chart-3" class="mr-2 h-4 w-4" aria-hidden="true"></i>
+                Explore Stocks
+              </a>
+              <a
+                href="cars.html"
+                class="inline-flex items-center rounded-md border border-white/20 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              >
+                <i data-lucide="car" class="mr-2 h-4 w-4" aria-hidden="true"></i>
+                View Inventory
+              </a>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div class="rounded-lg border border-blue-800 bg-gradient-to-br from-blue-700 via-blue-800 to-blue-900 p-4 shadow-lg">
+                <p class="text-xs text-blue-200">Live Stocks</p>
+                <p class="mt-1 text-lg font-semibold text-white">Realtime</p>
+              </div>
+              <div class="rounded-lg border border-blue-800 bg-gradient-to-br from-blue-700 via-blue-800 to-blue-900 p-4 shadow-lg">
+                <p class="text-xs text-blue-200">Wallet</p>
+                <p class="mt-1 text-lg font-semibold text-white">Crypto</p>
+              </div>
+              <div class="rounded-lg border border-blue-800 bg-gradient-to-br from-blue-700 via-blue-800 to-blue-900 p-4 shadow-lg">
+                <p class="text-xs text-blue-200">EV Inventory</p>
+                <p class="mt-1 text-lg font-semibold text-white">Premium</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <article class="rounded-2xl border border-blue-800 bg-gradient-to-br from-blue-700 via-blue-800 to-blue-900 p-4 shadow-lg backdrop-blur-sm">
+              <h3 class="text-xs text-blue-200">Investments</h3>
+              <p class="mt-2 text-2xl font-semibold text-white">Automated</p>
+              <p class="mt-1 text-sm text-blue-100">Flexible plans, recurring contributions.</p>
+            </article>
+            <article class="rounded-2xl border border-blue-800 bg-gradient-to-br from-blue-700 via-blue-800 to-blue-900 p-4 shadow-lg backdrop-blur-sm">
+              <h3 class="text-xs text-blue-200">Stocks</h3>
+              <p class="mt-2 text-2xl font-semibold text-white">Realtime</p>
+              <p class="mt-1 text-sm text-blue-100">Quotes, news, and watchlists.</p>
+            </article>
+            <article class="rounded-2xl border border-blue-800 bg-gradient-to-br from-blue-700 via-blue-800 to-blue-900 p-4 shadow-lg backdrop-blur-sm">
+              <h3 class="text-xs text-blue-200">Wallet</h3>
+              <p class="mt-2 text-2xl font-semibold text-white">Crypto</p>
+              <p class="mt-1 text-sm text-blue-100">Deposit and withdraw easily.</p>
+            </article>
+            <article class="rounded-2xl border border-blue-800 bg-gradient-to-br from-blue-700 via-blue-800 to-blue-900 p-4 shadow-lg backdrop-blur-sm">
+              <h3 class="text-xs text-blue-200">Marketplace</h3>
+              <p class="mt-2 text-2xl font-semibold text-white">Tesla</p>
+              <p class="mt-1 text-sm text-blue-100">Curated EV selection.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-0 left-0 right-0 translate-y-[1px]" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#0b0b0b" fill-opacity="1" d="M0,64L48,69.3C96,75,192,85,288,85.3C384,85,480,75,576,53.3C672,32,768,0,864,0C960,0,1056,32,1152,53.3C1248,75,1344,85,1392,90.7L1440,96L1440,160L1392,160C1344,160,1248,160,1152,160C1050,160,960,160,864,160C768,160,672,160,576,160C480,160,384,160,288,160C192,160,96,160,48,160L0,160Z"></path>
+      </svg>
+    </div>
+  </header>
+
+  <section class="bg-[#0b0b0b] text-white" aria-labelledby="quick-actions-heading">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      <h2 id="quick-actions-heading" class="sr-only">Quick actions</h2>
+      <nav class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4" aria-label="Quick actions">
+        <a href="login.html" class="group rounded-xl border border-white/10 p-5 text-white shadow-sm transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0b]">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs text-blue-100 dark:text-blue-200">Wallet</p>
+              <p class="mt-1 text-sm font-medium">Fund or withdraw</p>
+            </div>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition group-hover:bg-white group-hover:text-black">
+              <i data-lucide="wallet" class="h-4 w-4" aria-hidden="true"></i>
+            </span>
+          </div>
+        </a>
+
+        <a href="login.html" class="group rounded-xl border border-white/10 p-5 text-white shadow-sm transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0b]">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs text-blue-100 dark:text-blue-200">Investments</p>
+              <p class="mt-1 text-sm font-medium">Create a plan</p>
+            </div>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition group-hover:bg-white group-hover:text-black">
+              <i data-lucide="trending-up" class="h-4 w-4" aria-hidden="true"></i>
+            </span>
+          </div>
+        </a>
+
+        <a href="login.html" class="group rounded-xl border border-white/10 p-5 text-white shadow-sm transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0b]">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs text-blue-100 dark:text-blue-200">Stocks</p>
+              <p class="mt-1 text-sm font-medium">Market overview</p>
+            </div>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition group-hover:bg-white group-hover:text-black">
+              <i data-lucide="bar-chart-3" class="h-4 w-4" aria-hidden="true"></i>
+            </span>
+          </div>
+        </a>
+
+        <a href="login.html" class="group rounded-xl border border-white/10 p-5 text-white shadow-sm transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0b]">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs text-blue-100 dark:text-blue-200">Portfolio</p>
+              <p class="mt-1 text-sm font-medium">Track performance</p>
+            </div>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition group-hover:bg-white group-hover:text-black">
+              <i data-lucide="pie-chart" class="h-4 w-4" aria-hidden="true"></i>
+            </span>
+          </div>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  
+  <!-- Tesla-style Product Slider Section -->
+  <section class="bg-blue-50 dark:bg-blue-900 py-16" aria-labelledby="products-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="products-heading" class="sr-only">Featured Products</h2>
+      
+      <!-- Slider Container -->
+      <div class="relative group">
+        <!-- Slider Wrapper -->
+        <div class="overflow-hidden rounded-lg">
+          <div id="product-slider" class="flex transition-transform duration-700 ease-in-out">
+            
+            <!-- Slide 1: Solar Panels / Investment Plans -->
+            <div class="min-w-full flex-shrink-0">
+              <div class="relative h-[400px] sm:h-[450px] lg:h-[500px] overflow-hidden">
+                <!-- Background Image -->
+                <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1600&amp;q=80" 
+                     alt="Solar Panels" 
+                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                
+                <!-- Content Overlay -->
+                <div class="absolute bottom-0 left-0 right-0 p-8 sm:p-10 lg:p-12 text-white">
+                  <h3 class="text-3xl sm:text-4xl font-semibold mb-3">Solar Panels</h3>
+                  <p class="text-base sm:text-lg mb-6 max-w-md">Use Solar Energy to Power Your Home and Charge Your Tesla</p>
+                  <div class="flex gap-4">
+                    <a href="login.html" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded transition-colors">
+                      Order Now
+                    </a>
+                    <a href="vehicle-guide.html#services" class="px-8 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white text-sm font-medium rounded border border-white/30 transition-colors">
+                      Learn More
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: Cybertruck -->
+            <div class="min-w-full flex-shrink-0">
+              <div class="relative h-[400px] sm:h-[450px] lg:h-[500px] overflow-hidden">
+                <!-- Background Image -->
+                <img src="images/Cybertruck-Terrain-Badge-Desktop-NA-SA-APAC.avif" 
+                     alt="Cybertruck on rugged terrain" 
+                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                
+                <!-- Content Overlay -->
+                <div class="absolute bottom-0 left-0 right-0 p-8 sm:p-10 lg:p-12 text-white">
+                  <h3 class="text-3xl sm:text-4xl font-semibold mb-3">Cybertruck</h3>
+                  <p class="text-base sm:text-lg mb-6 max-w-md">Built for utility, strength, and wherever the road ends.</p>
+                  <div class="flex gap-4">
+                    <a href="cars.html#cybertruck-story" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded transition-colors">
+                      Order Now
+                    </a>
+                    <a href="cars.html#cybertruck-story" class="px-8 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white text-sm font-medium rounded border border-white/30 transition-colors">
+                      Learn More
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: Model S / Crypto Wallet -->
+            <div class="min-w-full flex-shrink-0">
+              <div class="relative h-[400px] sm:h-[450px] lg:h-[500px] overflow-hidden">
+                <!-- Background Image -->
+                <img src="images/tesla-hero.jpg" 
+                     alt="Tesla Model S" 
+                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                
+                <!-- Content Overlay -->
+                <div class="absolute bottom-0 left-0 right-0 p-8 sm:p-10 lg:p-12 text-white">
+                  <h3 class="text-3xl sm:text-4xl font-semibold mb-3">Model S</h3>
+                  <p class="text-base sm:text-lg mb-6 max-w-md">Plaid - Beyond Ludicrous Performance</p>
+                  <div class="flex gap-4">
+                    <a href="login.html" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded transition-colors">
+                      Order Now
+                    </a>
+                    <a href="vehicle-guide.html#vehicles" class="px-8 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white text-sm font-medium rounded border border-white/30 transition-colors">
+                      Learn More
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4: Model 3 / Investment Plans -->
+            <div class="min-w-full flex-shrink-0">
+              <div class="relative h-[400px] sm:h-[450px] lg:h-[500px] overflow-hidden">
+                <!-- Background Image -->
+                <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=1600&amp;q=80" 
+                     alt="Tesla Model 3" 
+                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                
+                <!-- Content Overlay -->
+                <div class="absolute bottom-0 left-0 right-0 p-8 sm:p-10 lg:p-12 text-white">
+                  <h3 class="text-3xl sm:text-4xl font-semibold mb-3">Model 3</h3>
+                  <p class="text-base sm:text-lg mb-6 max-w-md">Quickest Acceleration - From 3.1 Seconds 0-60 mph</p>
+                  <div class="flex gap-4">
+                    <a href="cars.html" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded transition-colors">
+                      Order Now
+                    </a>
+                    <a href="cars.html" class="px-8 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white text-sm font-medium rounded border border-white/30 transition-colors">
+                      Learn More
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 5: Model Y / Portfolio -->
+            <div class="min-w-full flex-shrink-0">
+              <div class="relative h-[400px] sm:h-[450px] lg:h-[500px] overflow-hidden">
+                <!-- Background Image -->
+                <img src="images/Homepage-Promo-Meet-Model-Y-Desktop.avif" 
+                     alt="Tesla Model Y" 
+                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                
+                <!-- Content Overlay -->
+                <div class="absolute bottom-0 left-0 right-0 p-8 sm:p-10 lg:p-12 text-white">
+                  <h3 class="text-3xl sm:text-4xl font-semibold mb-3">Model Y</h3>
+                  <p class="text-base sm:text-lg mb-6 max-w-md">Versatile Electric SUV for Every Adventure</p>
+                  <div class="flex gap-4">
+                    <a href="login.html" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded transition-colors">
+                      Order Now
+                    </a>
+                    <a href="vehicle-guide.html#vehicles" class="px-8 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white text-sm font-medium rounded border border-white/30 transition-colors">
+                      Learn More
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Navigation Arrows with Icons - Inside -->
+        <button id="prev-slide" class="absolute left-4 sm:left-6 lg:left-8 top-1/2 -translate-y-1/2 z-20 rounded-full bg-white/80 hover:bg-white p-3 shadow-lg transition-all opacity-0 group-hover:opacity-100" aria-label="Previous slide">
+          <svg class="w-6 h-6 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+        <button id="next-slide" class="absolute right-4 sm:right-6 lg:right-8 top-1/2 -translate-y-1/2 z-20 rounded-full bg-white/80 hover:bg-white p-3 shadow-lg transition-all opacity-0 group-hover:opacity-100" aria-label="Next slide">
+          <svg class="w-6 h-6 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Dot Indicators - Below Slider -->
+      <div class="mt-6 flex justify-center gap-2.5">
+        <button class="slider-dot h-2 w-2 rounded-full bg-gray-800 transition-all duration-300" data-slide="0" aria-label="Go to slide 1"></button>
+        <button class="slider-dot h-2 w-2 rounded-full bg-gray-300 transition-all duration-300" data-slide="1" aria-label="Go to slide 2"></button>
+        <button class="slider-dot h-2 w-2 rounded-full bg-gray-300 transition-all duration-300" data-slide="2" aria-label="Go to slide 3"></button>
+        <button class="slider-dot h-2 w-2 rounded-full bg-gray-300 transition-all duration-300" data-slide="3" aria-label="Go to slide 4"></button>
+        <button class="slider-dot h-2 w-2 rounded-full bg-gray-300 transition-all duration-300" data-slide="4" aria-label="Go to slide 5"></button>
+      </div>
+    </div>
+  </section>
+
+  
+      <section class="bg-[#0b0b0b] py-16 text-white" aria-labelledby="markets-heading">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 flex items-center justify-between">
+          <div>
+            <h2 id="markets-heading" class="text-xl font-semibold sm:text-2xl">Stock Markets</h2>
+            <p class="mt-1 text-sm text-gray-400 dark:text-blue-200">Featured picks, top gainers, losers, and most active.</p>
+          </div>
+          <a href="login.html" class="text-sm font-medium text-white underline-offset-4 hover:underline">Open markets</a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div class="lg:col-span-1">
+            <div class="rounded-xl border border-white/10 from-white/5 to-white/0 bg-gradient-to-br p-4">
+              <div class="mb-3 flex items-center justify-between">
+                <h3 class="text-sm font-semibold">Featured</h3>
+                <a href="login.html" class="text-xs text-blue-100 dark:text-blue-200 hover:text-white">See all</a>
+              </div>
+              <div class="space-y-3">
+                                  <a href="login.html" class="flex items-center justify-between rounded-lg p-3 transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+                    <div class="min-w-0 flex items-center gap-3">
+                                              <img src="../static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/AAPL.png" alt="AAPL logo" class="h-6 w-6 rounded bg-white" loading="lazy" decoding="async" />
+                                            <div class="min-w-0">
+                        <p class="truncate text-sm font-medium">AAPL <span class="font-normal text-gray-400 dark:text-blue-200">• Apple Inc.</span></p>
+                        <p class="text-xs text-gray-400 dark:text-blue-200">Technology</p>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-sm font-semibold">$229.35</p>
+                      <p class="text-xs text-green-600">+$9.32 (+4.24%)</p>
+                    </div>
+                  </a>
+                                  <a href="login.html" class="flex items-center justify-between rounded-lg p-3 transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+                    <div class="min-w-0 flex items-center gap-3">
+                                              <img src="../static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/MSFT.png" alt="MSFT logo" class="h-6 w-6 rounded bg-white" loading="lazy" decoding="async" />
+                                            <div class="min-w-0">
+                        <p class="truncate text-sm font-medium">MSFT <span class="font-normal text-gray-400 dark:text-blue-200">• Microsoft Corporation</span></p>
+                        <p class="text-xs text-gray-400 dark:text-blue-200">Technology</p>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-sm font-semibold">$522.04</p>
+                      <p class="text-xs text-green-600">+$1.20 (+0.23%)</p>
+                    </div>
+                  </a>
+                                  <a href="login.html" class="flex items-center justify-between rounded-lg p-3 transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+                    <div class="min-w-0 flex items-center gap-3">
+                                              <img src="../static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/GOOG.png" alt="GOOGL logo" class="h-6 w-6 rounded bg-white" loading="lazy" decoding="async" />
+                                            <div class="min-w-0">
+                        <p class="truncate text-sm font-medium">GOOGL <span class="font-normal text-gray-400 dark:text-blue-200">• Alphabet Inc.</span></p>
+                        <p class="text-xs text-gray-400 dark:text-blue-200">Media</p>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-sm font-semibold">$201.42</p>
+                      <p class="text-xs text-green-600">+$4.90 (+2.49%)</p>
+                    </div>
+                  </a>
+                              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div class="rounded-xl border border-white/10 from-white/5 to-white/0 bg-gradient-to-br p-4">
+              <h3 class="mb-3 text-sm font-semibold">Top Gainers</h3>
+              <div class="space-y-3">
+                                  <a href="login.html" class="flex items-center justify-between rounded-lg p-3 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+                    <div class="min-w-0 flex items-center gap-3">
+                                              <img src="../static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/AAPL.png" alt="AAPL logo" class="h-5 w-5 rounded bg-white" loading="lazy" decoding="async" />
+                                            <span class="truncate text-sm font-medium">AAPL</span>
+                    </div>
+                    <span class="text-xs font-semibold text-green-400">+4.24%</span>
+                  </a>
+                                  <a href="login.html" class="flex items-center justify-between rounded-lg p-3 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+                    <div class="min-w-0 flex items-center gap-3">
+                                              <img src="../static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/NFLX.png" alt="NFLX logo" class="h-5 w-5 rounded bg-white" loading="lazy" decoding="async" />
+                                            <span class="truncate text-sm font-medium">NFLX</span>
+                    </div>
+                    <span class="text-xs font-semibold text-green-400">+2.65%</span>
+                  </a>
+                                  <a href="login.html" class="flex items-center justify-between rounded-lg p-3 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+                    <div class="min-w-0 flex items-center gap-3">
+                                              <img src="../static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/GOOG.png" alt="GOOGL logo" class="h-5 w-5 rounded bg-white" loading="lazy" decoding="async" />
+                                            <span class="truncate text-sm font-medium">GOOGL</span>
+                    </div>
+                    <span class="text-xs font-semibold text-green-400">+2.49%</span>
+                  </a>
+                                  <a href="login.html" class="flex items-center justify-between rounded-lg p-3 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+                    <div class="min-w-0 flex items-center gap-3">
+                                              <img src="../static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/TSLA.png" alt="TSLA logo" class="h-5 w-5 rounded bg-white" loading="lazy" decoding="async" />
+                                            <span class="truncate text-sm font-medium">TSLA</span>
+                    </div>
+                    <span class="text-xs font-semibold text-green-400">+2.29%</span>
+                  </a>
+                                  <a href="stocks/5" class="flex items-center justify-between rounded-lg p-3 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+                    <div class="min-w-0 flex items-center gap-3">
+                                              <img src="../static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/NVDA.png" alt="NVDA logo" class="h-5 w-5 rounded bg-white" loading="lazy" decoding="async" />
+                                            <span class="truncate text-sm font-medium">NVDA</span>
+                    </div>
+                    <span class="text-xs font-semibold text-green-400">+1.07%</span>
+                  </a>
+                              </div>
+            </div>
+
+            <div class="rounded-xl border border-white/10 from-white/5 to-white/0 bg-gradient-to-br p-4">
+              <h3 class="mb-3 text-sm font-semibold">Top Losers</h3>
+              <div class="space-y-3">
+                                  <a href="stocks/6" class="flex items-center justify-between rounded-lg p-3 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+                    <div class="min-w-0 flex items-center gap-3">
+                                              <img src="../static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/AMZN.png" alt="AMZN logo" class="h-5 w-5 rounded bg-white" loading="lazy" decoding="async" />
+                                            <span class="truncate text-sm font-medium">AMZN</span>
+                    </div>
+                    <span class="text-xs font-semibold text-red-400">-0.20%</span>
+                  </a>
+                              </div>
+            </div>
+
+            <div class="rounded-xl border border-white/10 from-white/5 to-white/0 bg-gradient-to-br p-4">
+              <h3 class="mb-3 text-sm font-semibold">Most Active</h3>
+              <div class="space-y-3">
+                                  <a href="stocks/5" class="flex items-center justify-between rounded-lg p-3 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+                    <div class="min-w-0 flex items-center gap-3">
+                                              <img src="../static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/NVDA.png" alt="NVDA logo" class="h-5 w-5 rounded bg-white" loading="lazy" decoding="async" />
+                                            <span class="truncate text-sm font-medium">NVDA</span>
+                    </div>
+                    <span class="text-xs text-blue-100 dark:text-blue-200">Vol 130.1M</span>
+                  </a>
+                                  <a href="login.html" class="flex items-center justify-between rounded-lg p-3 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+                    <div class="min-w-0 flex items-center gap-3">
+                                              <img src="../static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/AAPL.png" alt="AAPL logo" class="h-5 w-5 rounded bg-white" loading="lazy" decoding="async" />
+                                            <span class="truncate text-sm font-medium">AAPL</span>
+                    </div>
+                    <span class="text-xs text-blue-100 dark:text-blue-200">Vol 74.9M</span>
+                  </a>
+                                  <a href="login.html" class="flex items-center justify-between rounded-lg p-3 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+                    <div class="min-w-0 flex items-center gap-3">
+                                              <img src="../static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/TSLA.png" alt="TSLA logo" class="h-5 w-5 rounded bg-white" loading="lazy" decoding="async" />
+                                            <span class="truncate text-sm font-medium">TSLA</span>
+                    </div>
+                    <span class="text-xs text-blue-100 dark:text-blue-200">Vol 57.2M</span>
+                  </a>
+                                  <a href="stocks/6" class="flex items-center justify-between rounded-lg p-3 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+                    <div class="min-w-0 flex items-center gap-3">
+                                              <img src="../static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/AMZN.png" alt="AMZN logo" class="h-5 w-5 rounded bg-white" loading="lazy" decoding="async" />
+                                            <span class="truncate text-sm font-medium">AMZN</span>
+                    </div>
+                    <span class="text-xs text-blue-100 dark:text-blue-200">Vol 32.1M</span>
+                  </a>
+                                  <a href="login.html" class="flex items-center justify-between rounded-lg p-3 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+                    <div class="min-w-0 flex items-center gap-3">
+                                              <img src="../static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/GOOG.png" alt="GOOGL logo" class="h-5 w-5 rounded bg-white" loading="lazy" decoding="async" />
+                                            <span class="truncate text-sm font-medium">GOOGL</span>
+                    </div>
+                    <span class="text-xs text-blue-100 dark:text-blue-200">Vol 20.7M</span>
+                  </a>
+                              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+      <section class="mt-12 bg-[#0B1220] py-16" aria-labelledby="news-heading">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 flex items-center justify-between">
+          <div>
+            <h2 id="news-heading" class="text-xl font-semibold text-white sm:text-2xl">Market News</h2>
+            <p class="mt-1 text-sm text-gray-400 dark:text-blue-200">Latest headlines impacting your watchlist.</p>
+          </div>
+          <a href="login.html" class="text-sm font-medium text-white underline-offset-4 hover:underline">View stocks</a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                      <a href="https://finnhub.io/api/news?id=44090ea886a87c1c9de1d7d66923a844d31052da10f0ea646571d0f01b008d97" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-white/10 bg-white/5 p-4 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+              <div class="flex items-start gap-3">
+                                  <img src="../static.seekingalpha.com/assets/og_image_1200-29b2bfe1a595477db6826bd2126c63ac2091efb7ec76347a8e7f81ba17e3de6c.png" alt="AMC, Cisco Set To Report Earnings As Investors Watch Out For Core CPI" class="h-16 w-16 flex-shrink-0 rounded object-cover" loading="lazy" decoding="async" />
+                
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 text-[11px] text-blue-100 dark:text-blue-200">
+                                          <span class="rounded bg-white/10 px-1.5 py-0.5 text-white">AAPL</span>
+                                                              <span>SeekingAlpha</span>
+                                        <span>•</span>
+                    <span>10 months ago</span>
+                  </div>
+
+                  <h3 class="mt-1 line-clamp-2 text-sm font-semibold text-white">AMC, Cisco Set To Report Earnings As Investors Watch Out For Core CPI</h3>
+
+                                      <p class="mt-1 line-clamp-2 text-xs text-blue-100 dark:text-blue-200">Stay informed with Seeking Alpha&#039;s Wall Street Week Ahead - your guide to key market events, earnings, IPOs &amp; economic reports shaping the week.</p>
+                  
+                                      <p class="mt-2 text-[11px] text-green-600">Sentiment: Very Positive</p>
+                                  </div>
+              </div>
+            </a>
+                      <a href="https://finnhub.io/api/news?id=4c8bbc87e22764dd8467e33cfd809daadcf48298800abcf332c329becc0d0db2" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-white/10 bg-white/5 p-4 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+              <div class="flex items-start gap-3">
+                                  <img src="../static.seekingalpha.com/cdn/s3/uploads/getty_images/1718344574/image_1718344574fb91.jpg?io=getty-c-w1536" alt="How I&#039;ve Built A Monster Passive Income Portfolio (And What I&#039;m Buying Now)" class="h-16 w-16 flex-shrink-0 rounded object-cover" loading="lazy" decoding="async" />
+                
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 text-[11px] text-blue-100 dark:text-blue-200">
+                                          <span class="rounded bg-white/10 px-1.5 py-0.5 text-white">JPM</span>
+                                                              <span>SeekingAlpha</span>
+                                        <span>•</span>
+                    <span>10 months ago</span>
+                  </div>
+
+                  <h3 class="mt-1 line-clamp-2 text-sm font-semibold text-white">How I&#039;ve Built A Monster Passive Income Portfolio (And What I&#039;m Buying Now)</h3>
+
+                                      <p class="mt-1 line-clamp-2 text-xs text-blue-100 dark:text-blue-200">Read about how to grow resilient passive income with a balanced dividend growth strategy, focusing on quality, stability, and adaptability to the econ...</p>
+                  
+                                      <p class="mt-2 text-[11px] text-green-600">Sentiment: Very Positive</p>
+                                  </div>
+              </div>
+            </a>
+                      <a href="https://finnhub.io/api/news?id=51d4336727d0e583c564111ee9f258d9471cb16d921590979ef7bd0bcf3a9787" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-white/10 bg-white/5 p-4 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+              <div class="flex items-start gap-3">
+                                  <img src="../s.yimg.com/rz/stage/p/yahoo_finance_en-US_h_p_finance_2.png" alt="What Amazon&#039;s Latest Earnings Mean for Long-Term Investors" class="h-16 w-16 flex-shrink-0 rounded object-cover" loading="lazy" decoding="async" />
+                
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 text-[11px] text-blue-100 dark:text-blue-200">
+                                          <span class="rounded bg-white/10 px-1.5 py-0.5 text-white">AMZN</span>
+                                                              <span>Yahoo</span>
+                                        <span>•</span>
+                    <span>10 months ago</span>
+                  </div>
+
+                  <h3 class="mt-1 line-clamp-2 text-sm font-semibold text-white">What Amazon&#039;s Latest Earnings Mean for Long-Term Investors</h3>
+
+                                      <p class="mt-1 line-clamp-2 text-xs text-blue-100 dark:text-blue-200">It&#039;s important for investors to look beyond the market&#039;s immediate reaction.</p>
+                  
+                                      <p class="mt-2 text-[11px] text-green-600">Sentiment: Very Positive</p>
+                                  </div>
+              </div>
+            </a>
+                      <a href="https://finnhub.io/api/news?id=dfad6d0c4ac2c19df0579d8db3abf613c97275d898c706218c3eb6a0e2e44b04" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-white/10 bg-white/5 p-4 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+              <div class="flex items-start gap-3">
+                                  <img src="../static.seekingalpha.com/cdn/s3/uploads/getty_images/1309279439/image_1309279439fb91.jpg?io=getty-c-w1536" alt="Is It Too Late To Buy Technology?" class="h-16 w-16 flex-shrink-0 rounded object-cover" loading="lazy" decoding="async" />
+                
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 text-[11px] text-blue-100 dark:text-blue-200">
+                                          <span class="rounded bg-white/10 px-1.5 py-0.5 text-white">META</span>
+                                                              <span>SeekingAlpha</span>
+                                        <span>•</span>
+                    <span>10 months ago</span>
+                  </div>
+
+                  <h3 class="mt-1 line-clamp-2 text-sm font-semibold text-white">Is It Too Late To Buy Technology?</h3>
+
+                                      <p class="mt-1 line-clamp-2 text-xs text-blue-100 dark:text-blue-200">Of the 15 Sectors covered in reports by ValuEngine, the Technology sector ranks fourth in expected 12-month price return according to our forecast mod...</p>
+                  
+                                      <p class="mt-2 text-[11px] text-gray-600">Sentiment: Neutral</p>
+                                  </div>
+              </div>
+            </a>
+                      <a href="https://finnhub.io/api/news?id=dfad6d0c4ac2c19df0579d8db3abf613c97275d898c706218c3eb6a0e2e44b04" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-white/10 bg-white/5 p-4 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+              <div class="flex items-start gap-3">
+                                  <img src="../static.seekingalpha.com/cdn/s3/uploads/getty_images/1309279439/image_1309279439fb91.jpg?io=getty-c-w1536" alt="Is It Too Late To Buy Technology?" class="h-16 w-16 flex-shrink-0 rounded object-cover" loading="lazy" decoding="async" />
+                
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 text-[11px] text-blue-100 dark:text-blue-200">
+                                          <span class="rounded bg-white/10 px-1.5 py-0.5 text-white">AMZN</span>
+                                                              <span>SeekingAlpha</span>
+                                        <span>•</span>
+                    <span>10 months ago</span>
+                  </div>
+
+                  <h3 class="mt-1 line-clamp-2 text-sm font-semibold text-white">Is It Too Late To Buy Technology?</h3>
+
+                                      <p class="mt-1 line-clamp-2 text-xs text-blue-100 dark:text-blue-200">Of the 15 Sectors covered in reports by ValuEngine, the Technology sector ranks fourth in expected 12-month price return according to our forecast mod...</p>
+                  
+                                      <p class="mt-2 text-[11px] text-gray-600">Sentiment: Neutral</p>
+                                  </div>
+              </div>
+            </a>
+                      <a href="https://finnhub.io/api/news?id=dfad6d0c4ac2c19df0579d8db3abf613c97275d898c706218c3eb6a0e2e44b04" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-white/10 bg-white/5 p-4 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+              <div class="flex items-start gap-3">
+                                  <img src="../static.seekingalpha.com/cdn/s3/uploads/getty_images/1309279439/image_1309279439fb91.jpg?io=getty-c-w1536" alt="Is It Too Late To Buy Technology?" class="h-16 w-16 flex-shrink-0 rounded object-cover" loading="lazy" decoding="async" />
+                
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 text-[11px] text-blue-100 dark:text-blue-200">
+                                          <span class="rounded bg-white/10 px-1.5 py-0.5 text-white">NVDA</span>
+                                                              <span>SeekingAlpha</span>
+                                        <span>•</span>
+                    <span>10 months ago</span>
+                  </div>
+
+                  <h3 class="mt-1 line-clamp-2 text-sm font-semibold text-white">Is It Too Late To Buy Technology?</h3>
+
+                                      <p class="mt-1 line-clamp-2 text-xs text-blue-100 dark:text-blue-200">Of the 15 Sectors covered in reports by ValuEngine, the Technology sector ranks fourth in expected 12-month price return according to our forecast mod...</p>
+                  
+                                      <p class="mt-2 text-[11px] text-gray-600">Sentiment: Neutral</p>
+                                  </div>
+              </div>
+            </a>
+                  </div>
+      </div>
+    </section>
+    <section class="mt-12 bg-gradient-to-br from-black via-gray-900 to-black py-16 text-white" aria-labelledby="cta-heading">
+    <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+      <h2 id="cta-heading" class="text-2xl font-semibold">Ready to build your portfolio?</h2>
+      <p class="mt-2 text-blue-100 dark:text-blue-200">Create an investment plan, follow stocks, and shop inventory in one place.</p>
+      <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="register.html" class="rounded-md bg-white px-6 py-3 text-sm font-medium text-black transition hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black">Get Started</a>
+        <a href="login.html" class="rounded-md border border-white/20 px-6 py-3 text-sm font-medium text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black">Sign In</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-black dark:bg-blue-800 text-white dark:text-blue-100 mt-12 transition-colors duration-200">
+            <div class="max-w-7xl mx-auto px-6 sm:px-10 py-12">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-10 text-sm">
+                    <div class="col-span-2 md:col-span-1">
+                                                    <img src="storage/settings/hhb7Yj6zdj7QzEXWiKRVvkjJznru8eGnB5wKm2Ue.svg" alt="Tesla Drives &amp; Investment" class="h-4 w-auto filter brightness-0 invert mb-6">
+                                                <p class="text-gray-400 dark:text-blue-200 mt-3">© 2026 Tesla Drives &amp; Investment</p>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-base mb-4">Company</h4>
+                        <ul class="space-y-3 text-gray-400 dark:text-blue-200">
+                            <li><a href="about.html" class="hover:text-white transition-colors duration-200">About</a></li>
+                            <li><a href="contact.html" class="hover:text-white transition-colors duration-200">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-base mb-4">Support</h4>
+                        <ul class="space-y-3 text-gray-400 dark:text-blue-200">
+                            <li><a href="help-center.html" class="hover:text-white transition-colors duration-200">Help Center</a></li>
+                            <li><a href="terms.html" class="hover:text-white transition-colors duration-200">Terms</a></li>  
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-base mb-4">Legal</h4>
+                        <ul class="space-y-4 text-gray-400 dark:text-blue-200">
+                            <li><a href="privacy.html" class="hover:text-white transition-colors duration-200">Privacy & Legal</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // Initialize Lucide icons
+            lucide.createIcons();
+
+            // Mobile menu toggle
+            document.addEventListener('DOMContentLoaded', function() {
+                const mobileMenuButton = document.getElementById('mobile-menu-button');
+                const mobileMenu = document.getElementById('mobile-menu');
+                const menuIcon = document.getElementById('menu-icon');
+                const closeIcon = document.getElementById('close-icon');
+
+                if (mobileMenuButton && mobileMenu) {
+                    mobileMenuButton.addEventListener('click', function() {
+                        const isOpen = !mobileMenu.classList.contains('hidden');
+                        if (isOpen) {
+                            mobileMenu.classList.add('hidden');
+                            menuIcon.classList.remove('hidden');
+                            closeIcon.classList.add('hidden');
+                        } else {
+                            mobileMenu.classList.remove('hidden');
+                            menuIcon.classList.add('hidden');
+                            closeIcon.classList.remove('hidden');
+                        }
+                    });
+                }
+            });
+        </script>
+
+        <script>
+  // Product Slider Functionality
+  (function() {
+    const slider = document.getElementById('product-slider');
+    const prevBtn = document.getElementById('prev-slide');
+    const nextBtn = document.getElementById('next-slide');
+    const dots = document.querySelectorAll('.slider-dot');
+    
+    if (!slider || !prevBtn || !nextBtn || !dots.length) {
+      console.error('Slider elements not found');
+      return;
+    }
+
+    let currentSlide = 0;
+    const totalSlides = 5;
+    let autoPlayInterval;
+
+    function goToSlide(slideIndex) {
+      currentSlide = slideIndex;
+      const offset = -slideIndex * 100;
+      slider.style.transform = `translateX(${offset}%)`;
+      
+      // Update dots
+      dots.forEach((dot, index) => {
+        if (index === slideIndex) {
+          dot.classList.remove('bg-gray-300', 'w-2');
+          dot.classList.add('bg-gray-800', 'w-8');
+        } else {
+          dot.classList.remove('bg-gray-800', 'w-8');
+          dot.classList.add('bg-gray-300', 'w-2');
+        }
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      goToSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      goToSlide(currentSlide);
+    }
+
+    // Event listeners
+    prevBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      prevSlide();
+      resetAutoPlay();
+    });
+
+    nextBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      nextSlide();
+      resetAutoPlay();
+    });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', function(e) {
+        e.preventDefault();
+        goToSlide(index);
+        resetAutoPlay();
+      });
+    });
+
+    // Auto-play functionality
+    function startAutoPlay() {
+      autoPlayInterval = setInterval(nextSlide, 6000);
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayInterval) {
+        clearInterval(autoPlayInterval);
+      }
+    }
+
+    function resetAutoPlay() {
+      stopAutoPlay();
+      startAutoPlay();
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowLeft') {
+        prevSlide();
+        resetAutoPlay();
+      } else if (e.key === 'ArrowRight') {
+        nextSlide();
+        resetAutoPlay();
+      }
+    });
+
+    // Touch/swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    slider.addEventListener('touchstart', function(e) {
+      touchStartX = e.changedTouches[0].screenX;
+      stopAutoPlay();
+    });
+
+    slider.addEventListener('touchend', function(e) {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+      resetAutoPlay();
+    });
+
+    function handleSwipe() {
+      const swipeThreshold = 50;
+      if (touchEndX < touchStartX - swipeThreshold) {
+        nextSlide();
+      }
+      if (touchEndX > touchStartX + swipeThreshold) {
+        prevSlide();
+      }
+    }
+
+    // Pause auto-play on hover
+    const sliderSection = slider.closest('section');
+    if (sliderSection) {
+      sliderSection.addEventListener('mouseenter', stopAutoPlay);
+      sliderSection.addEventListener('mouseleave', startAutoPlay);
+    }
+
+    // Initialize
+    goToSlide(0);
+    startAutoPlay();
+
+    console.log('Slider initialized with', totalSlides, 'slides');
+  })();
+</script>
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"f3a59a655c3a49bf93aa9732fa9887c2","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+    
+<!-- Mirrored from tesla.developerplug.com/ by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 30 Jun 2026 11:13:38 GMT -->
+</html>

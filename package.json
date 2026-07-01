@@ -1,0 +1,18 @@
+{
+  "name": "tesla-drives-investment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tesla Drives customer and operations platform",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:check": "node scripts/check-db.js",
+    "test:e2e": "node scripts/e2e-flow.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.61.1"
+  }
+}

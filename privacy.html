@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<!-- Mirrored from tesla.developerplug.com/privacy by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 30 Jun 2026 11:13:59 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="H0YLeIdQ9yp26PQBGgraeBBB0j0zKll1IHYpgim2">
+        <meta property="og:site_name" content="index.html" />
+        <meta property="og:url" content="index.html" />
+        <meta name="Developer" content="Tesla Drives &amp; Investment" />
+        <title>Tesla Drives &amp; Investment</title>
+
+        <!-- Favicon -->
+                    <link rel="icon" type="image/x-icon" href="storage/settings/nD0jqatt0igD7oF7VC4CdsckD2tbSAV47lXUHebb.png">
+        
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.bunny.net/">
+        <link href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700&amp;display=swap" rel="stylesheet" />
+
+        <!-- Lucide Icons -->
+        <script src="../unpkg.com/lucide%401.22.0/dist/umd/lucide.js"></script>
+
+        <!-- Scripts -->
+        <link rel="preload" as="style" href="build/assets/app-BUT93izI.css" /><link rel="modulepreload" href="build/assets/app-BP_vKhKL.js" /><link rel="stylesheet" href="build/assets/app-BUT93izI.css" /><script type="module" src="build/assets/app-BP_vKhKL.js"></script>        
+        <script>
+            // Initialize theme based on system preference
+            function initTheme() {
+                const savedTheme = localStorage.getItem('theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                
+                if (savedTheme) {
+                    // Use saved preference
+                    if (savedTheme === 'dark') {
+                        document.documentElement.classList.add('dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                    }
+                } else {
+                    // Use system preference
+                    if (prefersDark) {
+                        document.documentElement.classList.add('dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                    }
+                }
+            }
+            initTheme();
+            
+            // Listen for system theme changes
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                if (!localStorage.getItem('theme')) {
+                    if (e.matches) {
+                        document.documentElement.classList.add('dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                    }
+                }
+            });
+        </script>
+    </head>
+   <body class="font-sans antialiased bg-white text-black">
+    <!-- Top Navigation (Dashboard-style) -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-blue-600 border-b border-blue-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                                                    <img src="storage/settings/hhb7Yj6zdj7QzEXWiKRVvkjJznru8eGnB5wKm2Ue.svg" alt="Tesla Drives &amp; Investment" class="h-6 w-auto filter brightness-0 invert">
+                                            </a>
+                </div>
+
+                <!-- Primary Nav -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="cars.html" class="text-sm font-medium text-white hover:text-gray-200">Inventory</a>
+                    <a href="login.html" class="text-sm font-medium text-white hover:text-gray-200">Invest</a>
+                    <a href="login.html" class="text-sm font-medium text-white hover:text-gray-200">Stocks</a>
+                    <a href="login.html" class="text-sm font-medium text-white hover:text-gray-200">Portfolio</a>
+                </div>
+
+                <!-- Right Side -->
+                <div class="flex items-center space-x-2">
+                                            <a href="login.html" class="text-sm font-medium text-white hover:text-gray-200 px-3 py-2">Account</a>
+                    
+                    <!-- Mobile menu button -->
+                    <button type="button" class="md:hidden p-2 text-white hover:text-gray-200 rounded-md hover:bg-blue-700" id="mobile-menu-button">
+                        <span class="sr-only">Open menu</span>
+                        <i data-lucide="menu" class="w-5 h-5" id="menu-icon"></i>
+                        <i data-lucide="x" class="w-5 h-5 hidden" id="close-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-blue-600 border-t border-blue-700" id="mobile-menu">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="cars.html" class="block px-3 py-2 text-sm font-medium text-white hover:bg-blue-700 rounded">Inventory</a>
+                <a href="login.html" class="block px-3 py-2 text-sm font-medium text-white hover:bg-blue-700 rounded">Invest</a>
+                <a href="login.html" class="block px-3 py-2 text-sm font-medium text-white hover:bg-blue-700 rounded">Stocks</a>
+                <a href="login.html" class="block px-3 py-2 text-sm font-medium text-white hover:bg-blue-700 rounded">Portfolio</a>
+                                    <div class="border-t border-blue-700 mt-2 pt-2">
+                        <a href="login.html" class="block px-3 py-2 text-sm font-medium text-white hover:bg-blue-700 rounded">Account</a>
+                    </div>
+                            </div>
+        </div>
+    </nav>
+        <!-- Flash Messages (Dashboard-style) -->
+        <div class="pt-16">
+                                                        </div>
+
+        <!-- Main Content -->
+        <main>
+            <div class="bg-blue-50 dark:bg-blue-900">
+  <!-- Hero Section -->
+  <header class="relative overflow-hidden bg-gradient-to-br from-black via-gray-900 to-black text-white">
+    <svg class="absolute inset-0 opacity-[0.06] z-0 pointer-events-none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#grid)" />
+    </svg>
+
+    <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black/90"></div>
+    </div>
+
+    <div class="relative z-10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <div class="text-center">
+          <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">
+            Privacy & Legal
+          </h1>
+          <p class="mt-4 max-w-2xl mx-auto text-base text-blue-100 dark:text-blue-200 sm:text-lg">
+            We are committed to protecting your privacy and ensuring the security of your personal information. Learn how we collect, use, and safeguard your data.
+          </p>
+          <p class="mt-2 text-sm text-gray-400 dark:text-blue-200">Last updated: June 30, 2026</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-0 left-0 right-0 translate-y-[1px]" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#0b0b0b" fill-opacity="1" d="M0,64L48,69.3C96,75,192,85,288,85.3C384,85,480,75,576,53.3C672,32,768,0,864,0C960,0,1056,32,1152,53.3C1248,75,1344,85,1392,90.7L1440,96L1440,160L1392,160C1344,160,1248,160,1152,160C1050,160,960,160,864,160C768,160,672,160,576,160C480,160,384,160,288,160C192,160,96,160,48,160L0,160Z"></path>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Privacy Content Section -->
+  <section class="bg-white py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="prose prose-lg max-w-none">
+        
+        <div class="mb-12">
+          <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">Information We Collect</h2>
+          <p class="text-gray-600 mb-4">
+            We collect information you provide directly to us, such as when you create an account, complete KYC verification, or use our services:
+          </p>
+          <ul class="list-disc pl-6 text-gray-600 space-y-2">
+            <li><strong>Personal Information:</strong> Name, email address, phone number, date of birth, and government-issued identification</li>
+            <li><strong>Financial Information:</strong> Bank account details, cryptocurrency wallet addresses, and transaction history</li>
+            <li><strong>Investment Data:</strong> Portfolio holdings, trading history, and investment preferences</li>
+            <li><strong>Vehicle Information:</strong> Purchase history, vehicle preferences, and delivery details</li>
+            <li><strong>Technical Data:</strong> IP address, device information, and usage analytics</li>
+          </ul>
+        </div>
+
+        <div class="mb-12">
+          <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">How We Use Your Information</h2>
+          <p class="text-gray-600 mb-4">
+            We use the information we collect to:
+          </p>
+          <ul class="list-disc pl-6 text-gray-600 space-y-2">
+            <li>Provide, maintain, and improve our services</li>
+            <li>Process transactions and manage your account</li>
+            <li>Comply with legal and regulatory requirements</li>
+            <li>Prevent fraud and ensure platform security</li>
+            <li>Communicate with you about our services</li>
+            <li>Personalize your experience and provide relevant content</li>
+          </ul>
+        </div>
+
+        <div class="mb-12">
+          <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">Information Sharing</h2>
+          <p class="text-gray-600 mb-4">
+            We do not sell your personal information. We may share your information in the following circumstances:
+          </p>
+          <ul class="list-disc pl-6 text-gray-600 space-y-2">
+            <li><strong>Service Providers:</strong> With trusted third-party vendors who help us operate our platform</li>
+            <li><strong>Legal Requirements:</strong> When required by law or to protect our rights and safety</li>
+            <li><strong>Business Transfers:</strong> In connection with a merger, acquisition, or sale of assets</li>
+            <li><strong>Consent:</strong> With your explicit consent for specific purposes</li>
+          </ul>
+        </div>
+
+        <div class="mb-12">
+          <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">Data Security</h2>
+          <p class="text-gray-600 mb-4">
+            We implement comprehensive security measures to protect your information:
+          </p>
+          <ul class="list-disc pl-6 text-gray-600 space-y-2">
+            <li>Encryption of data in transit and at rest</li>
+            <li>Multi-factor authentication for account access</li>
+            <li>Regular security audits and penetration testing</li>
+            <li>Secure data centers with physical and digital safeguards</li>
+            <li>Employee training on data protection practices</li>
+          </ul>
+        </div>
+
+        <div class="mb-12">
+          <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">Data Retention</h2>
+          <p class="text-gray-600 mb-4">
+            We retain your information for as long as necessary to provide our services and comply with legal obligations:
+          </p>
+          <ul class="list-disc pl-6 text-gray-600 space-y-2">
+            <li>Account information is retained while your account is active</li>
+            <li>Transaction records are kept for regulatory compliance (typically 7 years)</li>
+            <li>KYC documents are retained as required by financial regulations</li>
+            <li>We may retain certain information after account closure for legal purposes</li>
+          </ul>
+        </div>
+
+        <div class="mb-12">
+          <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">Your Rights</h2>
+          <p class="text-gray-600 mb-4">
+            Depending on your location, you may have the following rights regarding your personal information:
+          </p>
+          <ul class="list-disc pl-6 text-gray-600 space-y-2">
+            <li><strong>Access:</strong> Request a copy of your personal information</li>
+            <li><strong>Correction:</strong> Update or correct inaccurate information</li>
+            <li><strong>Deletion:</strong> Request deletion of your personal information</li>
+            <li><strong>Portability:</strong> Receive your data in a portable format</li>
+            <li><strong>Objection:</strong> Object to certain processing activities</li>
+            <li><strong>Restriction:</strong> Limit how we process your information</li>
+          </ul>
+        </div>
+
+        <div class="mb-12">
+          <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">Cookies and Tracking</h2>
+          <p class="text-gray-600 mb-4">
+            We use cookies and similar technologies to enhance your experience:
+          </p>
+          <ul class="list-disc pl-6 text-gray-600 space-y-2">
+            <li><strong>Essential Cookies:</strong> Required for basic platform functionality</li>
+            <li><strong>Analytics Cookies:</strong> Help us understand how you use our platform</li>
+            <li><strong>Security Cookies:</strong> Protect against fraud and ensure account security</li>
+            <li><strong>Preference Cookies:</strong> Remember your settings and preferences</li>
+          </ul>
+          <p class="text-gray-600 mt-4">
+            You can control cookie settings through your browser preferences, though disabling certain cookies may affect platform functionality.
+          </p>
+        </div>
+
+        <div class="mb-12">
+          <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">Third-Party Services</h2>
+          <p class="text-gray-600 mb-4">
+            Our platform may integrate with third-party services:
+          </p>
+          <ul class="list-disc pl-6 text-gray-600 space-y-2">
+            <li><strong>Payment Processors:</strong> For cryptocurrency transactions</li>
+            <li><strong>Analytics Services:</strong> To understand platform usage</li>
+            <li><strong>Customer Support:</strong> For help desk and communication</li>
+            <li><strong>Security Services:</strong> For fraud detection and prevention</li>
+          </ul>
+          <p class="text-gray-600 mt-4">
+            These services have their own privacy policies, and we encourage you to review them.
+          </p>
+        </div>
+
+        <div class="mb-12">
+          <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">Children's Privacy</h2>
+          <p class="text-gray-600 mb-4">
+            Our services are not intended for individuals under 18 years of age. We do not knowingly collect personal information from children. If you believe we have collected information from a child, please contact us immediately.
+          </p>
+        </div>
+
+        <div class="mb-12">
+          <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">International Transfers</h2>
+          <p class="text-gray-600 mb-4">
+            Your information may be transferred to and processed in countries other than your own. We ensure appropriate safeguards are in place to protect your information in accordance with applicable data protection laws.
+          </p>
+        </div>
+
+        <div class="mb-12">
+          <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">Changes to This Policy</h2>
+          <p class="text-gray-600 mb-4">
+            We may update this Privacy Policy from time to time. We will notify you of any material changes by:
+          </p>
+          <ul class="list-disc pl-6 text-gray-600 space-y-2">
+            <li>Posting the updated policy on our platform</li>
+            <li>Sending you an email notification</li>
+            <li>Displaying a prominent notice on our website</li>
+          </ul>
+          <p class="text-gray-600 mt-4">
+            Your continued use of our services after changes constitutes acceptance of the updated policy.
+          </p>
+        </div>
+
+        <div class="mb-12">
+          <h2 class="text-2xl font-semibold text-black dark:text-white mb-4">Contact Us</h2>
+          <p class="text-gray-600 mb-4">
+            If you have any questions about this Privacy Policy or our data practices, please contact us:
+          </p>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <p class="text-gray-600 mb-2"><strong>Email:</strong> <a href="cdn-cgi/l/email-protection.html" class="__cf_email__" data-cfemail="0f7c7a7f7f607d7b4f6b6a796a63607f6a7d7f637a68216c6062">[email&#160;protected]</a></p>
+            <p class="text-gray-600 mb-2"><strong>Phone:</strong> +234 8114313795</p>
+            <p class="text-gray-600 dark:text-blue-100"><strong>Address:</strong> 123 Innovation Drive, Tech City, TC 12345</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Legal Information Section -->
+  <section class="bg-gray-50 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-semibold text-black dark:text-white mb-4">Legal Information</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+          Important legal information about our platform, regulatory compliance, and your rights.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-lg border border-gray-200 dark:border-blue-600">
+          <div class="w-12 h-12 bg-black dark:bg-white text-white dark:text-blue-900 rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-black dark:text-white mb-2">Regulatory Compliance</h3>
+          <p class="text-gray-600 text-sm">
+            We operate in compliance with applicable financial regulations and maintain necessary licenses for our services.
+          </p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-lg border border-gray-200 dark:border-blue-600">
+          <div class="w-12 h-12 bg-black dark:bg-white text-white dark:text-blue-900 rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="file-text" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-black dark:text-white mb-2">Terms of Service</h3>
+          <p class="text-gray-600 text-sm">
+            Our comprehensive terms of service govern your use of the platform and outline your rights and responsibilities.
+          </p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-lg border border-gray-200 dark:border-blue-600">
+          <div class="w-12 h-12 bg-black dark:bg-white text-white dark:text-blue-900 rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="gavel" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-black dark:text-white mb-2">Dispute Resolution</h3>
+          <p class="text-gray-600 text-sm">
+            Information about how disputes are resolved and your options for seeking resolution.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="bg-white py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-semibold text-black dark:text-white mb-4">Questions About Privacy?</h2>
+      <p class="text-gray-600 mb-8 max-w-2xl mx-auto">
+        Our privacy team is here to help with any questions about how we handle your personal information.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="contact.html" class="inline-flex items-center rounded-md bg-black px-6 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-gray-800">
+          <i data-lucide="mail" class="mr-2 h-4 w-4"></i>
+          Contact Privacy Team
+        </a>
+        <a href="help-center.html" class="inline-flex items-center rounded-md border border-gray-300 px-6 py-3 text-sm font-medium text-black transition hover:bg-gray-50">
+          <i data-lucide="help-circle" class="mr-2 h-4 w-4"></i>
+          Help Center
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-black dark:bg-blue-800 text-white dark:text-blue-100 mt-12 transition-colors duration-200">
+            <div class="max-w-7xl mx-auto px-6 sm:px-10 py-12">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-10 text-sm">
+                    <div class="col-span-2 md:col-span-1">
+                                                    <img src="storage/settings/hhb7Yj6zdj7QzEXWiKRVvkjJznru8eGnB5wKm2Ue.svg" alt="Tesla Drives &amp; Investment" class="h-4 w-auto filter brightness-0 invert mb-6">
+                                                <p class="text-gray-400 dark:text-blue-200 mt-3">© 2026 Tesla Drives &amp; Investment</p>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-base mb-4">Company</h4>
+                        <ul class="space-y-3 text-gray-400 dark:text-blue-200">
+                            <li><a href="about.html" class="hover:text-white transition-colors duration-200">About</a></li>
+                            <li><a href="contact.html" class="hover:text-white transition-colors duration-200">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-base mb-4">Support</h4>
+                        <ul class="space-y-3 text-gray-400 dark:text-blue-200">
+                            <li><a href="help-center.html" class="hover:text-white transition-colors duration-200">Help Center</a></li>
+                            <li><a href="terms.html" class="hover:text-white transition-colors duration-200">Terms</a></li>  
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-base mb-4">Legal</h4>
+                        <ul class="space-y-4 text-gray-400 dark:text-blue-200">
+                            <li><a href="privacy.html" class="hover:text-white transition-colors duration-200">Privacy & Legal</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+            // Initialize Lucide icons
+            lucide.createIcons();
+
+            // Mobile menu toggle
+            document.addEventListener('DOMContentLoaded', function() {
+                const mobileMenuButton = document.getElementById('mobile-menu-button');
+                const mobileMenu = document.getElementById('mobile-menu');
+                const menuIcon = document.getElementById('menu-icon');
+                const closeIcon = document.getElementById('close-icon');
+
+                if (mobileMenuButton && mobileMenu) {
+                    mobileMenuButton.addEventListener('click', function() {
+                        const isOpen = !mobileMenu.classList.contains('hidden');
+                        if (isOpen) {
+                            mobileMenu.classList.add('hidden');
+                            menuIcon.classList.remove('hidden');
+                            closeIcon.classList.add('hidden');
+                        } else {
+                            mobileMenu.classList.remove('hidden');
+                            menuIcon.classList.add('hidden');
+                            closeIcon.classList.remove('hidden');
+                        }
+                    });
+                }
+            });
+        </script>
+
+            <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"f3a59a655c3a49bf93aa9732fa9887c2","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+    
+<!-- Mirrored from tesla.developerplug.com/privacy by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 30 Jun 2026 11:14:01 GMT -->
+</html>
