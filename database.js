@@ -36,6 +36,35 @@ db.exec(`
     created_at TEXT NOT NULL
   );
 
+  CREATE TABLE IF NOT EXISTS password_reset_tokens (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    token_hash TEXT NOT NULL UNIQUE,
+    expires_at TEXT NOT NULL,
+    used_at TEXT,
+    requested_ip TEXT,
+    created_at TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS notifications (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    public_id TEXT NOT NULL UNIQUE,
+    recipient_user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    message TEXT NOT NULL,
+    category TEXT NOT NULL DEFAULT 'general'
+      CHECK(category IN ('general','account','payment','investment','vehicle','security')),
+    created_by TEXT,
+    created_at TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS notification_reads (
+    notification_id INTEGER NOT NULL REFERENCES notifications(id) ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    read_at TEXT NOT NULL,
+    PRIMARY KEY(notification_id,user_id)
+  );
+
   CREATE TABLE IF NOT EXISTS wallets (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
@@ -90,6 +119,7 @@ db.exec(`
     amount_cents INTEGER NOT NULL CHECK(amount_cents > 0),
     fee_cents INTEGER NOT NULL DEFAULT 0,
     units_micros INTEGER NOT NULL CHECK(units_micros > 0),
+    duration_days INTEGER NOT NULL DEFAULT 30 CHECK(duration_days IN (7,30,90)),
     status TEXT NOT NULL DEFAULT 'placed'
       CHECK(status IN ('placed','processing','approved','rejected','cancelled','completed')),
     wallet_transaction_id INTEGER REFERENCES wallet_transactions(id),
@@ -108,6 +138,42 @@ db.exec(`
     UNIQUE(user_id, plan_id)
   );
 
+  CREATE TABLE IF NOT EXISTS vehicles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    public_id TEXT NOT NULL UNIQUE,
+    title TEXT NOT NULL,
+    year INTEGER NOT NULL,
+    make TEXT NOT NULL,
+    model TEXT NOT NULL,
+    price_cents INTEGER NOT NULL CHECK(price_cents > 0),
+    mileage INTEGER NOT NULL DEFAULT 0,
+    color TEXT,
+    image_path TEXT,
+    status TEXT NOT NULL DEFAULT 'available'
+      CHECK(status IN ('available','reserved','financing','sold','delivered','archived')),
+    featured INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS stock_orders (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    public_id TEXT NOT NULL UNIQUE,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+    symbol TEXT NOT NULL,
+    shares_micros INTEGER NOT NULL CHECK(shares_micros > 0),
+    execution_price_cents INTEGER NOT NULL CHECK(execution_price_cents > 0),
+    principal_cents INTEGER NOT NULL CHECK(principal_cents > 0),
+    fee_cents INTEGER NOT NULL DEFAULT 0,
+    annual_roi_bps INTEGER NOT NULL DEFAULT 7000,
+    duration_days INTEGER NOT NULL DEFAULT 30 CHECK(duration_days IN (7,30,90)),
+    status TEXT NOT NULL DEFAULT 'placed'
+      CHECK(status IN ('placed','processing','approved','rejected','cancelled','completed')),
+    wallet_transaction_id INTEGER REFERENCES wallet_transactions(id),
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+
   CREATE TABLE IF NOT EXISTS audit_logs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     actor_type TEXT NOT NULL,
@@ -121,9 +187,24 @@ db.exec(`
   );
 
   CREATE INDEX IF NOT EXISTS idx_sessions_token ON sessions(token_hash);
+  CREATE INDEX IF NOT EXISTS idx_password_resets_token ON password_reset_tokens(token_hash);
+  CREATE INDEX IF NOT EXISTS idx_notifications_recipient ON notifications(recipient_user_id,created_at DESC);
   CREATE INDEX IF NOT EXISTS idx_wallet_transactions_user ON wallet_transactions(user_id, created_at DESC);
   CREATE INDEX IF NOT EXISTS idx_investment_orders_user ON investment_orders(user_id, created_at DESC);
+  CREATE INDEX IF NOT EXISTS idx_stock_orders_user ON stock_orders(user_id, created_at DESC);
 `);
+
+const ensureColumn=(table,column,declaration)=>{
+  if(!db.prepare(`PRAGMA table_info(${table})`).all().some(item=>item.name===column)){
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${declaration}`);
+  }
+};
+ensureColumn("investment_orders","duration_days","INTEGER NOT NULL DEFAULT 30 CHECK(duration_days IN (7,30,90))");
+ensureColumn("stock_orders","duration_days","INTEGER NOT NULL DEFAULT 30 CHECK(duration_days IN (7,30,90))");
+
+// Keep customer-facing returns aligned with the advertised 70% term ROI.
+db.prepare("UPDATE investment_plans SET projected_return_bps=7000 WHERE projected_return_bps<>7000").run();
+db.prepare("UPDATE stock_orders SET annual_roi_bps=7000 WHERE annual_roi_bps<>7000").run();
 
 const count = db.prepare("SELECT COUNT(*) AS count FROM investment_plans").get().count;
 if (count === 0) {
@@ -141,6 +222,60 @@ if (count === 0) {
   db.exec("BEGIN IMMEDIATE");
   try {
     for (const plan of plans) insert.run(...plan, now, now);
+    db.exec("COMMIT");
+  } catch (error) {
+    db.exec("ROLLBACK");
+    throw error;
+  }
+}
+
+const stagedPlans = [
+  ["PLAN-BASIC","Basic Plan","Stage 1",3500,10000,7000,85,"Low","active","Entry stage: $100 - $500."],
+  ["PLAN-STARTER","Starter Plan","Stage 2",4200,50000,7000,85,"Low","active","Starter stage: $500 - $2,000."],
+  ["PLAN-GROWTH","Growth Plan","Stage 3",5800,200000,7000,85,"Medium","active","Growth stage: $2,000 - $10,000."],
+  ["PLAN-ADVANCED","Advanced Plan","Stage 4",7300,1000000,7000,85,"Medium","active","Advanced stage: $10,000 - $50,000."],
+  ["PLAN-PREMIUM","Premium Plan","Stage 5",9100,5000000,7000,85,"High","active","Premium stage: $50,000 - $100,000."],
+  ["PLAN-ELITE","Elite Plan","Stage 6",12500,10000000,7000,85,"High","active","Elite stage: $100,000 - $150,000."]
+];
+db.exec("BEGIN IMMEDIATE");
+try {
+  db.prepare("UPDATE investment_plans SET status='inactive' WHERE public_id IN ('PLAN-TESLA-GROWTH','PLAN-SUSTAINABLE','PLAN-GLOBAL-GROWTH')").run();
+  const upsertPlan = db.prepare(`
+    INSERT INTO investment_plans
+      (public_id,name,category,nav_cents,minimum_cents,projected_return_bps,management_fee_bps,risk_level,status,description,created_at,updated_at)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+    ON CONFLICT(public_id) DO UPDATE SET
+      name=excluded.name,
+      category=excluded.category,
+      nav_cents=excluded.nav_cents,
+      minimum_cents=excluded.minimum_cents,
+      projected_return_bps=excluded.projected_return_bps,
+      management_fee_bps=excluded.management_fee_bps,
+      risk_level=excluded.risk_level,
+      status=excluded.status,
+      description=excluded.description,
+      updated_at=excluded.updated_at
+  `);
+  const timestamp = new Date().toISOString();
+  for (const plan of stagedPlans) upsertPlan.run(...plan,timestamp,timestamp);
+  db.exec("COMMIT");
+} catch (error) {
+  db.exec("ROLLBACK");
+  throw error;
+}
+
+const vehicleCount = db.prepare("SELECT COUNT(*) AS count FROM vehicles").get().count;
+if (vehicleCount === 0) {
+  const timestamp = new Date().toISOString();
+  const insert = db.prepare("INSERT INTO vehicles (public_id,title,year,make,model,price_cents,mileage,color,image_path,status,featured,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,'available',1,?,?)");
+  const vehicles = [
+    ["VEH-MODEL-Y","2026 Model Y Long Range",2026,"Tesla","Model Y Long Range",5299000,18,"Ultra Red","images/Homepage-Promo-Meet-Model-Y-Desktop.avif"],
+    ["VEH-CYBERTRUCK","2026 Cybertruck AWD",2026,"Tesla","Cybertruck AWD",9999000,12,"Stainless Steel","images/Cybertruck-Terrain-Badge-Desktop-NA-SA-APAC.avif"],
+    ["VEH-MODEL-3","2025 Model 3 Performance",2025,"Tesla","Model 3 Performance",5499000,85,"Pearl White","images/tesla-hero.jpg"]
+  ];
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    for (const vehicle of vehicles) insert.run(...vehicle,timestamp,timestamp);
     db.exec("COMMIT");
   } catch (error) {
     db.exec("ROLLBACK");

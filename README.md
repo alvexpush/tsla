@@ -11,6 +11,8 @@ Open `http://localhost:3000`.
 
 The Finnhub key is used only by the server and is never exposed to the browser. The stock page requests cached quotes from `/api/stocks/quotes` every 60 seconds. Without a key, it displays `Feed unavailable` instead of presenting seeded values as live.
 
+For the full service/module map, see `CORE_ENGINE_SERVICES.md`.
+
 ## Useful pages
 
 - Customer registration: `/register.html`

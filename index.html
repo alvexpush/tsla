@@ -23,52 +23,17 @@
         <script src="../unpkg.com/lucide%401.22.0/dist/umd/lucide.js"></script>
 
         <!-- Scripts -->
-        <link rel="preload" as="style" href="build/assets/app-BUT93izI.css" /><link rel="modulepreload" href="build/assets/app-BP_vKhKL.js" /><link rel="stylesheet" href="build/assets/app-BUT93izI.css" /><script type="module" src="build/assets/app-BP_vKhKL.js"></script>        
-        <script>
-            // Initialize theme based on system preference
-            function initTheme() {
-                const savedTheme = localStorage.getItem('theme');
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                
-                if (savedTheme) {
-                    // Use saved preference
-                    if (savedTheme === 'dark') {
-                        document.documentElement.classList.add('dark');
-                    } else {
-                        document.documentElement.classList.remove('dark');
-                    }
-                } else {
-                    // Use system preference
-                    if (prefersDark) {
-                        document.documentElement.classList.add('dark');
-                    } else {
-                        document.documentElement.classList.remove('dark');
-                    }
-                }
-            }
-            initTheme();
-            
-            // Listen for system theme changes
-            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-                if (!localStorage.getItem('theme')) {
-                    if (e.matches) {
-                        document.documentElement.classList.add('dark');
-                    } else {
-                        document.documentElement.classList.remove('dark');
-                    }
-                }
-            });
-        </script>
+        <link rel="preload" as="style" href="build/assets/app-BUT93izI.css" /><link rel="modulepreload" href="build/assets/app-BP_vKhKL.js" /><link rel="stylesheet" href="build/assets/app-BUT93izI.css" /><link rel="stylesheet" href="global-theme.css?v=4" /><script type="module" src="build/assets/app-BP_vKhKL.js"></script>
     </head>
    <body class="font-sans antialiased bg-white text-black">
     <!-- Top Navigation (Dashboard-style) -->
-    <nav class="fixed top-0 left-0 right-0 z-50 bg-blue-600 border-b border-blue-700">
+    <nav class="public-top-nav fixed top-0 left-0 right-0 z-50 bg-blue-600 border-b border-blue-700">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <!-- Logo -->
-                <div class="flex items-center">
-                    <a href="index.html" class="flex items-center">
-                                                    <img src="storage/settings/hhb7Yj6zdj7QzEXWiKRVvkjJznru8eGnB5wKm2Ue.svg" alt="Tesla Drives &amp; Investment" class="h-6 w-auto filter brightness-0 invert">
+                <div class="flex items-center shrink-0">
+                    <a href="index.html" class="brand-logo-frame" aria-label="Tesla Drives &amp; Investment home">
+                                                    <img src="images/teslalogo2.png" alt="Tesla Drives &amp; Investment">
                                             </a>
                 </div>
 
@@ -108,7 +73,7 @@
         </div>
     </nav>
         <!-- Flash Messages (Dashboard-style) -->
-        <div class="pt-16">
+        <div class="public-nav-spacer">
                                                         </div>
 
         <!-- Main Content -->
@@ -149,7 +114,7 @@
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href="login.html"
-                class="inline-flex items-center rounded-md bg-white px-5 py-3 text-sm font-medium text-black shadow-sm transition hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                class="home-primary-cta inline-flex items-center justify-center rounded-md border border-white/20 px-5 py-3 text-sm font-medium text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-red-700"
               >
                 <i data-lucide="trending-up" class="mr-2 h-4 w-4" aria-hidden="true"></i>
                 Start Investing
@@ -219,13 +184,13 @@
     </div>
   </header>
 
-  <section class="bg-[#0b0b0b] text-white" aria-labelledby="quick-actions-heading">
+  <section class="home-quick-actions bg-[#0b0b0b] text-white" aria-labelledby="quick-actions-heading">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
       <h2 id="quick-actions-heading" class="sr-only">Quick actions</h2>
       <nav class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4" aria-label="Quick actions">
-        <a href="login.html" class="group rounded-xl border border-white/10 p-5 text-white shadow-sm transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0b]">
-          <div class="flex items-center justify-between">
-            <div>
+        <a href="wallet.html" class="group flex min-h-[82px] items-center rounded-xl border border-white/10 p-5 text-white shadow-sm transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0b]">
+          <div class="grid w-full grid-cols-[1fr_32px] items-center gap-4">
+            <div class="min-w-0">
               <p class="text-xs text-blue-100 dark:text-blue-200">Wallet</p>
               <p class="mt-1 text-sm font-medium">Fund or withdraw</p>
             </div>
@@ -235,9 +200,9 @@
           </div>
         </a>
 
-        <a href="login.html" class="group rounded-xl border border-white/10 p-5 text-white shadow-sm transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0b]">
-          <div class="flex items-center justify-between">
-            <div>
+        <a href="investments.html" class="group flex min-h-[82px] items-center rounded-xl border border-white/10 p-5 text-white shadow-sm transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0b]">
+          <div class="grid w-full grid-cols-[1fr_32px] items-center gap-4">
+            <div class="min-w-0">
               <p class="text-xs text-blue-100 dark:text-blue-200">Investments</p>
               <p class="mt-1 text-sm font-medium">Create a plan</p>
             </div>
@@ -247,9 +212,9 @@
           </div>
         </a>
 
-        <a href="login.html" class="group rounded-xl border border-white/10 p-5 text-white shadow-sm transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0b]">
-          <div class="flex items-center justify-between">
-            <div>
+        <a href="stocks.html" class="group flex min-h-[82px] items-center rounded-xl border border-white/10 p-5 text-white shadow-sm transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0b]">
+          <div class="grid w-full grid-cols-[1fr_32px] items-center gap-4">
+            <div class="min-w-0">
               <p class="text-xs text-blue-100 dark:text-blue-200">Stocks</p>
               <p class="mt-1 text-sm font-medium">Market overview</p>
             </div>
@@ -259,9 +224,9 @@
           </div>
         </a>
 
-        <a href="login.html" class="group rounded-xl border border-white/10 p-5 text-white shadow-sm transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0b]">
-          <div class="flex items-center justify-between">
-            <div>
+        <a href="portal.html" class="group flex min-h-[82px] items-center rounded-xl border border-white/10 p-5 text-white shadow-sm transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0b]">
+          <div class="grid w-full grid-cols-[1fr_32px] items-center gap-4">
+            <div class="min-w-0">
               <p class="text-xs text-blue-100 dark:text-blue-200">Portfolio</p>
               <p class="mt-1 text-sm font-medium">Track performance</p>
             </div>
@@ -290,7 +255,7 @@
             <div class="min-w-full flex-shrink-0">
               <div class="relative h-[400px] sm:h-[450px] lg:h-[500px] overflow-hidden">
                 <!-- Background Image -->
-                <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1600&amp;q=80" 
+                <img src="images/tesla-model-y.jpg"
                      alt="Solar Panels" 
                      class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
@@ -300,7 +265,7 @@
                   <h3 class="text-3xl sm:text-4xl font-semibold mb-3">Solar Panels</h3>
                   <p class="text-base sm:text-lg mb-6 max-w-md">Use Solar Energy to Power Your Home and Charge Your Tesla</p>
                   <div class="flex gap-4">
-                    <a href="login.html" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded transition-colors">
+                    <a href="cars.html" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded transition-colors">
                       Order Now
                     </a>
                     <a href="vehicle-guide.html#services" class="px-8 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white text-sm font-medium rounded border border-white/30 transition-colors">
@@ -350,7 +315,7 @@
                   <h3 class="text-3xl sm:text-4xl font-semibold mb-3">Model S</h3>
                   <p class="text-base sm:text-lg mb-6 max-w-md">Plaid - Beyond Ludicrous Performance</p>
                   <div class="flex gap-4">
-                    <a href="login.html" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded transition-colors">
+                    <a href="cars.html" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded transition-colors">
                       Order Now
                     </a>
                     <a href="vehicle-guide.html#vehicles" class="px-8 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white text-sm font-medium rounded border border-white/30 transition-colors">
@@ -365,7 +330,7 @@
             <div class="min-w-full flex-shrink-0">
               <div class="relative h-[400px] sm:h-[450px] lg:h-[500px] overflow-hidden">
                 <!-- Background Image -->
-                <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=1600&amp;q=80" 
+                <img src="images/tesla-model-y.jpg"
                      alt="Tesla Model 3" 
                      class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
@@ -400,7 +365,7 @@
                   <h3 class="text-3xl sm:text-4xl font-semibold mb-3">Model Y</h3>
                   <p class="text-base sm:text-lg mb-6 max-w-md">Versatile Electric SUV for Every Adventure</p>
                   <div class="flex gap-4">
-                    <a href="login.html" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded transition-colors">
+                    <a href="cars.html" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded transition-colors">
                       Order Now
                     </a>
                     <a href="vehicle-guide.html#vehicles" class="px-8 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white text-sm font-medium rounded border border-white/30 transition-colors">
@@ -754,7 +719,7 @@
             <div class="max-w-7xl mx-auto px-6 sm:px-10 py-12">
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-10 text-sm">
                     <div class="col-span-2 md:col-span-1">
-                                                    <img src="storage/settings/hhb7Yj6zdj7QzEXWiKRVvkjJznru8eGnB5wKm2Ue.svg" alt="Tesla Drives &amp; Investment" class="h-4 w-auto filter brightness-0 invert mb-6">
+                                                    <img src="images/teslalogo2.png" alt="Tesla Drives &amp; Investment" class="h-8 w-auto mb-6">
                                                 <p class="text-gray-400 dark:text-blue-200 mt-3">© 2026 Tesla Drives &amp; Investment</p>
                     </div>
                     <div>
@@ -783,7 +748,7 @@
 
         <script>
             // Initialize Lucide icons
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
 
             // Mobile menu toggle
             document.addEventListener('DOMContentLoaded', function() {
@@ -941,6 +906,35 @@
   })();
 </script>
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"f3a59a655c3a49bf93aa9732fa9887c2","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+    <script src="global-theme.js?v=4"></script>
+    <script>
+      const localStockLogos={AAPL:"AAPL.png",AMZN:"AMZN.png",GOOGL:"GOOG.png",GOOG:"GOOG.png",JNJ:"JNJ.png",JPM:"JPM.png",META:"meta.png",MSFT:"MSFT.png",NFLX:"NFLX.png",NVDA:"NVDA.png"};
+      document.querySelectorAll('img[alt$=" logo"]').forEach(image=>{
+        const symbol=image.alt.split(" ")[0];
+        if(localStockLogos[symbol]) image.src=`images/${localStockLogos[symbol]}`;
+      });
+      const newsSection=document.getElementById("news-heading")?.closest("section");
+      newsSection?.querySelectorAll("a.group").forEach(card=>{
+        const symbol=[...card.querySelectorAll("span")].map(span=>span.textContent.trim()).find(value=>localStockLogos[value]);
+        const image=card.querySelector("img");
+        if(image&&symbol) image.src=`images/${localStockLogos[symbol]}`;
+        card.href="stocks.html";
+        card.removeAttribute("target");
+        card.removeAttribute("rel");
+      });
+      (async()=>{
+        if(!newsSection)return;
+        try{
+          const response=await fetch("/api/market-news",{credentials:"same-origin"}),data=await response.json();
+          if(!response.ok||!data.items?.length)return;
+          const grid=newsSection.querySelector(".grid");if(!grid)return;
+          const ago=value=>{const seconds=Math.max(1,Math.floor((Date.now()-new Date(value).getTime())/1000));if(seconds<60)return "just now";const minutes=Math.floor(seconds/60);if(minutes<60)return `${minutes}m ago`;const hours=Math.floor(minutes/60);if(hours<24)return `${hours}h ago`;return `${Math.floor(hours/24)}d ago`};
+          const logo=symbol=>localStockLogos[symbol]?`images/${localStockLogos[symbol]}`:"images/teslalogo2.png";
+          grid.innerHTML=data.items.slice(0,6).map(item=>`<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-white/10 bg-white/5 p-4 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"><div class="flex gap-3"><div class="h-16 w-16 flex-none overflow-hidden rounded bg-black/30"><img src="${logo(item.symbol)}" alt="${item.symbol} logo" class="h-full w-full object-contain p-2"></div><div class="min-w-0"><div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-white"><span class="rounded bg-white/10 px-2 py-1">${item.symbol}</span><span>${item.source}</span><span>•</span><span>${ago(item.publishedAt)}</span></div><h3 class="mt-2 line-clamp-2 text-sm font-semibold text-white">${item.headline}</h3><p class="mt-2 line-clamp-2 text-xs text-blue-100">${item.summary||"Latest market update."}</p><p class="mt-2 text-[11px] text-green-500">Sentiment: ${item.sentiment||"Latest"}</p></div></div></a>`).join("");
+          const subtitle=newsSection.querySelector("h2+p");if(subtitle)subtitle.textContent=`Current headlines from ${data.source}.`;
+        }catch{}
+      })();
+    </script>
 </body>
     
 <!-- Mirrored from tesla.developerplug.com/ by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 30 Jun 2026 11:13:38 GMT -->
