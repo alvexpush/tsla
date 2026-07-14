@@ -60,6 +60,14 @@ function clearCookie() { return "tesla_session=; HttpOnly; SameSite=Lax; Path=/;
 function adminCookie(token) { return `tesla_admin_session=${encodeURIComponent(token)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800`; }
 function clearAdminCookie() { return "tesla_admin_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0"; }
 function requestIp(req) { return String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim(); }
+function setting(key, fallback="") { return db.prepare("SELECT value FROM platform_settings WHERE key=?").get(key)?.value ?? fallback; }
+function settingNumber(key, fallback=0) { const value=Number(setting(key,fallback));return Number.isFinite(value)?value:fallback; }
+function settingEnabled(key) { return setting(key,"0")==="1"; }
+function referralCode() {
+  let code;
+  do code=`REF-${crypto.randomInt(100000,1000000)}`; while(db.prepare("SELECT 1 FROM users WHERE referral_code=?").get(code));
+  return code;
+}
 async function body(req) {
   let value = "", size = 0;
   for await (const chunk of req) {
@@ -79,7 +87,7 @@ function currentUser(req) {
   const token = cookies(req).tesla_session;
   if (!token) return null;
   return db.prepare(`
-    SELECT u.id,u.public_id,u.name,u.email,u.country,u.currency,u.status,u.created_at
+    SELECT u.id,u.public_id,u.name,u.email,u.country,u.currency,u.status,u.created_at,u.referral_code,u.phone
     FROM sessions s JOIN users u ON u.id=s.user_id
     WHERE s.token_hash=? AND s.expires_at>? AND u.status='active'
   `).get(sha256(token), now()) || null;
@@ -95,6 +103,13 @@ function requireAdmin(req,res){
   return session;
 }
 function validPassword(password){return password.length>=8&&/[A-Z]/.test(password)&&/[a-z]/.test(password)&&/\d/.test(password)}
+function qualifyReferral(userId,investmentCents){
+  const referral=db.prepare("SELECT * FROM referrals WHERE referred_user_id=? AND status='pending'").get(userId);
+  if(!referral||investmentCents<settingNumber("referral_qualifying_investment_cents",10000))return;
+  const affiliate=db.prepare("SELECT status FROM affiliates WHERE user_id=?").get(referral.referrer_user_id);
+  const commission=affiliate?.status==="active"&&settingEnabled("affiliate_program_enabled")?Math.round(investmentCents*settingNumber("referral_commission_bps",1000)/10000):0;
+  db.prepare("UPDATE referrals SET status='successful',investment_status='qualified',qualifying_investment_cents=?,commission_cents=?,qualified_at=? WHERE id=?").run(investmentCents,commission,now(),referral.id);
+}
 async function sendPasswordReset(email,link){
   if(!process.env.RESEND_API_KEY){console.log(`[password reset] ${email}: ${link}`);return false}
   const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":`Bearer ${process.env.RESEND_API_KEY}`,"Content-Type":"application/json"},body:JSON.stringify({from:process.env.RESET_FROM_EMAIL||"Tesla Drives <onboarding@resend.dev>",to:[email],subject:"Reset your Tesla Drives password",html:`<p>A password reset was requested for your account.</p><p><a href="${link}">Reset your password</a></p><p>This link expires in 30 minutes. If you did not request it, you can ignore this email.</p>`}),signal:AbortSignal.timeout(10000)});
@@ -132,7 +147,7 @@ function createSession(user, req) {
   return token;
 }
 function userPayload(user) {
-  return { id:user.public_id, name:user.name, email:user.email, country:user.country, currency:user.currency, createdAt:user.created_at };
+  return { id:user.public_id, name:user.name, email:user.email, phone:user.phone||"", country:user.country, currency:user.currency, referralCode:user.referral_code, createdAt:user.created_at };
 }
 function audit(actorId, action, entityType, entityId, details, req) {
   db.prepare("INSERT INTO audit_logs (actor_type,actor_id,action,entity_type,entity_id,details_json,ip_address,created_at) VALUES ('user',?,?,?,?,?,?,?)")
@@ -142,29 +157,45 @@ function audit(actorId, action, entityType, entityId, details, req) {
 async function api(req, res, url) {
   if (req.method !== "GET" && !sameOrigin(req)) return json(res, 403, { error:"Invalid request origin." });
 
+  if(req.method==="GET"&&url.pathname==="/api/referrals/validate"){
+    const code=String(url.searchParams.get("code")||"").trim().toUpperCase();
+    if(!settingEnabled("referrals_enabled"))return json(res,503,{valid:false,error:"Referrals are currently unavailable."});
+    const owner=code&&db.prepare("SELECT name,referral_code FROM users WHERE referral_code=? AND status='active'").get(code);
+    return owner?json(res,200,{valid:true,code:owner.referral_code,message:"Referral code applied successfully."}):json(res,404,{valid:false,error:"Invalid referral code."});
+  }
+
   if (req.method === "POST" && url.pathname === "/api/register") {
     const input = await body(req);
-    const name = String(input.name||"").trim(), email = String(input.email||"").trim().toLowerCase(), password = String(input.password||""), confirmation = String(input.passwordConfirmation||""), country = String(input.country||"").trim(), currency = String(input.currency||"USD").trim().toUpperCase();
+    const firstName=String(input.firstName||"").trim(),lastName=String(input.lastName||"").trim(),name=String(input.name||`${firstName} ${lastName}`).trim(),phone=String(input.phone||"").trim(),email = String(input.email||"").trim().toLowerCase(), password = String(input.password||""), confirmation = String(input.passwordConfirmation||""), country = String(input.country||"").trim(), currency = String(input.currency||"USD").trim().toUpperCase(),requestedReferral=String(input.referralCode||"").trim().toUpperCase();
     const errors = {};
-    if (name.length < 2 || name.length > 100) errors.name = "Enter your full name.";
+    if(firstName.length<1||firstName.length>50)errors.firstName="Enter your first name.";
+    if(lastName.length<1||lastName.length>50)errors.lastName="Enter your last name.";
+    if(!/^\+?[0-9 ()-]{7,25}$/.test(phone))errors.phone="Enter a valid phone number.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Enter a valid email address.";
     if (password.length < 8 || !/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/\d/.test(password)) errors.password = "Use at least 8 characters with uppercase, lowercase, and a number.";
     if (password !== confirmation) errors.passwordConfirmation = "Passwords do not match.";
     if (!country) errors.country = "Select your country.";
     if (!/^[A-Z]{3}$/.test(currency)) errors.currency = "Select a valid currency.";
+    const referrer=requestedReferral&&settingEnabled("referrals_enabled")?db.prepare("SELECT id,public_id,email,phone FROM users WHERE referral_code=? AND status='active'").get(requestedReferral):null;
+    if(requestedReferral&&!referrer)errors.referralCode="Invalid referral code.";
+    if(referrer&&(referrer.email===email||(referrer.phone&&referrer.phone.replace(/\D/g,"")===phone.replace(/\D/g,""))))errors.referralCode="You cannot use your own referral code.";
     if (Object.keys(errors).length) return json(res, 422, { error:"Please correct the highlighted fields.", fields:errors });
     if (db.prepare("SELECT 1 FROM users WHERE email=?").get(email)) return json(res, 409, { error:"An account already exists for this email.", fields:{email:"Email is already registered."} });
-    const timestamp=now(), hash=await passwordHash(password), id=publicId("USR");
+    const timestamp=now(), hash=await passwordHash(password), id=publicId("USR"),code=referralCode(),ip=requestIp(req),bonus=settingNumber("welcome_bonus_cents",10000);
     db.exec("BEGIN IMMEDIATE");
     let result;
     try {
-      result=db.prepare("INSERT INTO users (public_id,name,email,password_hash,country,currency,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?)").run(id,name,email,hash,country,currency,timestamp,timestamp);
-      db.prepare("INSERT INTO wallets (user_id,currency,created_at,updated_at) VALUES (?,?,?,?)").run(result.lastInsertRowid,currency,timestamp,timestamp);
-      db.prepare("INSERT INTO audit_logs (actor_type,actor_id,action,entity_type,entity_id,details_json,ip_address,created_at) VALUES ('user',?,'registered','user',?, '{}',?,?)").run(id,id,requestIp(req),timestamp);
+      result=db.prepare("INSERT INTO users (public_id,name,email,password_hash,country,currency,first_name,last_name,phone,referral_code,registration_ip,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)").run(id,name,email,hash,country,currency,firstName,lastName,phone,code,ip,timestamp,timestamp);
+      const wallet=db.prepare("INSERT INTO wallets (user_id,currency,available_cents,created_at,updated_at) VALUES (?,?,?,?,?)").run(result.lastInsertRowid,currency,bonus,timestamp,timestamp);
+      if(bonus>0)db.prepare("INSERT INTO wallet_transactions (public_id,wallet_id,user_id,type,direction,amount_cents,currency,method,reference,status,metadata_json,created_at,updated_at) VALUES (?,?,?,'adjustment','credit',? ,?,'system','Welcome Investment Bonus','confirmed',?,?,?)").run(publicId("TXN"),wallet.lastInsertRowid,result.lastInsertRowid,bonus,currency,JSON.stringify({kind:"welcome_bonus"}),timestamp,timestamp);
+      db.prepare("INSERT INTO affiliates (user_id,affiliate_id,status,created_at,updated_at) VALUES (?,?,'inactive',?,?)").run(result.lastInsertRowid,publicId("AFF"),timestamp,timestamp);
+      if(referrer)db.prepare("INSERT INTO referrals (public_id,referrer_user_id,referred_user_id,referral_code,created_at) VALUES (?,?,?,?,?)").run(publicId("RFL"),referrer.id,result.lastInsertRowid,requestedReferral,timestamp);
+      if(db.prepare("SELECT COUNT(*) count FROM users WHERE id<>? AND ((registration_ip<>'' AND registration_ip=?) OR (phone<>'' AND phone=?))").get(result.lastInsertRowid,ip,phone).count>0)db.prepare("INSERT INTO fraud_flags (user_id,reason,details_json,created_at) VALUES (?,'duplicate_registration_signal',?,?)").run(result.lastInsertRowid,JSON.stringify({registrationIp:ip,phone}),timestamp);
+      db.prepare("INSERT INTO audit_logs (actor_type,actor_id,action,entity_type,entity_id,details_json,ip_address,created_at) VALUES ('user',?,'registered','user',?,?,?,?)").run(id,id,JSON.stringify({referralCode:requestedReferral||null,welcomeBonusCents:bonus}),ip,timestamp);
       db.exec("COMMIT");
     } catch(error) { db.exec("ROLLBACK"); throw error; }
     const user=db.prepare("SELECT * FROM users WHERE id=?").get(result.lastInsertRowid), token=createSession(user,req);
-    return json(res,201,{message:"Account created successfully.",user:userPayload(user)},{ "Set-Cookie":sessionCookie(token) });
+    return json(res,201,{message:"Account created successfully.",welcomeBonusCents:bonus,user:userPayload(user)},{ "Set-Cookie":sessionCookie(token) });
   }
 
   if (req.method === "POST" && url.pathname === "/api/login") {
@@ -199,6 +230,23 @@ async function api(req, res, url) {
     if(email!==expectedEmail||password!==expectedPassword)return json(res,401,{error:"Incorrect administrator email or password."});const token=crypto.randomBytes(32).toString("base64url");adminSessions.set(sha256(token),{email,name:"Super Admin",expiresAt:Date.now()+8*3600000});return json(res,200,{message:"Administrator signed in.",admin:{email,name:"Super Admin",role:"Super Admin"}},{"Set-Cookie":adminCookie(token)});
   }
   if(req.method==="POST"&&url.pathname==="/api/admin/logout"){const token=cookies(req).tesla_admin_session;if(token)adminSessions.delete(sha256(token));return json(res,200,{message:"Signed out."},{"Set-Cookie":clearAdminCookie()})}
+  if(req.method==="GET"&&url.pathname==="/api/admin/referral-settings"){
+    if(!requireAdmin(req,res))return;const settings=Object.fromEntries(db.prepare("SELECT key,value FROM platform_settings").all().map(row=>[row.key,row.value]));return json(res,200,{settings});
+  }
+  if(req.method==="POST"&&url.pathname==="/api/admin/referral-settings"){
+    const admin=requireAdmin(req,res);if(!admin)return;const input=await body(req),values={welcome_bonus_cents:Math.round(Number(input.welcomeBonus)*100),affiliate_membership_fee_cents:Math.round(Number(input.membershipFee)*100),referral_commission_bps:Math.round(Number(input.commissionRate)*100),referral_qualifying_investment_cents:Math.round(Number(input.qualifyingInvestment)*100),referrals_enabled:input.referralsEnabled?"1":"0",affiliate_program_enabled:input.affiliateEnabled?"1":"0"};
+    if(!Number.isSafeInteger(values.welcome_bonus_cents)||values.welcome_bonus_cents<0)return json(res,422,{error:"Enter a valid welcome bonus."});if(!Number.isSafeInteger(values.affiliate_membership_fee_cents)||values.affiliate_membership_fee_cents<0)return json(res,422,{error:"Enter a valid membership fee."});if(!Number.isSafeInteger(values.referral_commission_bps)||values.referral_commission_bps<0||values.referral_commission_bps>10000)return json(res,422,{error:"Commission must be between 0% and 100%."});if(!Number.isSafeInteger(values.referral_qualifying_investment_cents)||values.referral_qualifying_investment_cents<0)return json(res,422,{error:"Enter a valid qualifying investment."});
+    const timestamp=now(),save=db.prepare("INSERT INTO platform_settings (key,value,updated_at) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at");db.exec("BEGIN IMMEDIATE");try{for(const [key,value] of Object.entries(values))save.run(key,String(value),timestamp);db.exec("COMMIT")}catch(error){db.exec("ROLLBACK");throw error}db.prepare("INSERT INTO audit_logs (actor_type,actor_id,action,entity_type,entity_id,details_json,ip_address,created_at) VALUES ('admin',?,'updated_referral_settings','platform_settings','referrals',?,?,?)").run(admin.email,JSON.stringify(values),requestIp(req),timestamp);return json(res,200,{message:"Referral and affiliate settings updated."});
+  }
+  if(req.method==="GET"&&url.pathname==="/api/admin/referrals"){
+    if(!requireAdmin(req,res))return;const referrals=db.prepare(`SELECT r.public_id AS id,r.referral_code,r.status,r.investment_status,r.qualifying_investment_cents,r.commission_cents,r.created_at,r.qualified_at,referrer.name AS referrer_name,referrer.email AS referrer_email,referred.name AS referred_name,referred.email AS referred_email FROM referrals r JOIN users referrer ON referrer.id=r.referrer_user_id JOIN users referred ON referred.id=r.referred_user_id ORDER BY r.created_at DESC`).all();return json(res,200,{referrals});
+  }
+  if(req.method==="GET"&&url.pathname==="/api/admin/affiliate-withdrawals"){
+    if(!requireAdmin(req,res))return;const withdrawals=db.prepare("SELECT w.public_id AS id,w.amount_cents,w.method,w.destination,w.status,w.admin_note,w.created_at,w.updated_at,u.name,u.email FROM affiliate_withdrawals w JOIN users u ON u.id=w.user_id ORDER BY w.created_at DESC").all();return json(res,200,{withdrawals});
+  }
+  if(req.method==="POST"&&/^\/api\/admin\/affiliate-withdrawals\/[^/]+\/status$/.test(url.pathname)){
+    const admin=requireAdmin(req,res);if(!admin)return;const input=await body(req),status=String(input.status||"").toLowerCase(),note=String(input.note||"").trim(),id=decodeURIComponent(url.pathname.split("/")[4]);if(!["approved","rejected","paid"].includes(status))return json(res,422,{error:"Choose a valid withdrawal status."});const result=db.prepare("UPDATE affiliate_withdrawals SET status=?,admin_note=?,updated_at=? WHERE public_id=? AND status IN ('pending','approved')").run(status,note,now(),id);if(!result.changes)return json(res,404,{error:"Pending withdrawal was not found."});return json(res,200,{message:`Affiliate withdrawal ${status}.`});
+  }
   if(req.method==="GET"&&url.pathname==="/api/admin/users"){
     if(!requireAdmin(req,res))return;const users=db.prepare("SELECT public_id AS id,name,email,status,created_at AS joined FROM users ORDER BY created_at DESC").all();return json(res,200,{users:users.map(user=>({...user,status:user.status[0].toUpperCase()+user.status.slice(1),kyc:"Not Submitted"}))});
   }
@@ -309,6 +357,15 @@ async function api(req, res, url) {
   if (req.method === "GET" && url.pathname === "/api/me") {
     const user=requireUser(req,res);if(!user)return;return json(res,200,{user:userPayload(user)});
   }
+  if(req.method==="GET"&&url.pathname==="/api/referrals"){
+    const user=requireUser(req,res);if(!user)return;const rows=db.prepare(`SELECT r.public_id AS id,referred.name,referred.created_at AS registration_date,r.investment_status,r.commission_cents,r.status FROM referrals r JOIN users referred ON referred.id=r.referred_user_id WHERE r.referrer_user_id=? ORDER BY r.created_at DESC`).all(user.id),affiliate=db.prepare("SELECT affiliate_id,status,activated_at FROM affiliates WHERE user_id=?").get(user.id),totals=db.prepare("SELECT COUNT(*) total,COALESCE(SUM(status='pending'),0) pending,COALESCE(SUM(status='successful'),0) successful,COALESCE(SUM(commission_cents),0) earned FROM referrals WHERE referrer_user_id=?").get(user.id),withdrawals=db.prepare("SELECT COALESCE(SUM(CASE WHEN status IN ('pending','approved','paid') THEN amount_cents ELSE 0 END),0) reserved,COALESCE(SUM(CASE WHEN status='paid' THEN amount_cents ELSE 0 END),0) paid,COALESCE(SUM(CASE WHEN status='pending' THEN amount_cents ELSE 0 END),0) pending FROM affiliate_withdrawals WHERE user_id=?").get(user.id),base=`${req.headers["x-forwarded-proto"]||"http"}://${req.headers.host}`;return json(res,200,{enabled:settingEnabled("referrals_enabled"),referralCode:user.referral_code,referralLink:`${base}/register.html?ref=${encodeURIComponent(user.referral_code)}`,totalReferrals:totals.total,pendingReferrals:totals.pending,successfulReferrals:totals.successful,totalEarningsCents:totals.earned,withdrawableEarningsCents:Math.max(0,totals.earned-withdrawals.reserved),history:rows,affiliate:{id:affiliate.affiliate_id,status:affiliate.status,commissionRateBps:settingNumber("referral_commission_bps",1000),membershipFeeCents:settingNumber("affiliate_membership_fee_cents",5000),programEnabled:settingEnabled("affiliate_program_enabled"),totalEarningsCents:totals.earned,pendingEarningsCents:withdrawals.pending,paidEarningsCents:withdrawals.paid,withdrawableEarningsCents:Math.max(0,totals.earned-withdrawals.reserved)}});
+  }
+  if(req.method==="POST"&&url.pathname==="/api/affiliate/upgrade"){
+    const user=requireUser(req,res);if(!user)return;if(!settingEnabled("affiliate_program_enabled"))return json(res,503,{error:"The affiliate program is currently unavailable."});const affiliate=db.prepare("SELECT * FROM affiliates WHERE user_id=?").get(user.id);if(affiliate.status==="active")return json(res,200,{message:"Your affiliate account is already active."});const fee=settingNumber("affiliate_membership_fee_cents",5000),wallet=db.prepare("SELECT * FROM wallets WHERE user_id=?").get(user.id),timestamp=now();if(wallet.available_cents<fee)return json(res,409,{error:`You need $${(fee/100).toFixed(2)} in your available wallet to activate affiliate membership.`});db.exec("BEGIN IMMEDIATE");try{if(fee>0){db.prepare("UPDATE wallets SET available_cents=available_cents-?,version=version+1,updated_at=? WHERE id=? AND available_cents>=?").run(fee,timestamp,wallet.id,fee);db.prepare("INSERT INTO wallet_transactions (public_id,wallet_id,user_id,type,direction,amount_cents,currency,method,reference,status,metadata_json,created_at,updated_at) VALUES (?,?,?,'adjustment','debit',?,?,'wallet','Affiliate Membership Fee','confirmed',?,?,?)").run(publicId("TXN"),wallet.id,user.id,fee,wallet.currency,JSON.stringify({kind:"affiliate_membership"}),timestamp,timestamp)}db.prepare("UPDATE affiliates SET status='active',activated_at=?,updated_at=? WHERE user_id=?").run(timestamp,timestamp,user.id);db.exec("COMMIT")}catch(error){db.exec("ROLLBACK");throw error}return json(res,200,{message:"Affiliate membership activated successfully."});
+  }
+  if(req.method==="POST"&&url.pathname==="/api/affiliate/withdrawals"){
+    const user=requireUser(req,res);if(!user)return;const input=await body(req),amount=cents(input.amount),method=String(input.method||"").trim(),destination=String(input.destination||"").trim(),affiliate=db.prepare("SELECT status FROM affiliates WHERE user_id=?").get(user.id);if(affiliate?.status!=="active")return json(res,403,{error:"An active affiliate membership is required."});const earned=db.prepare("SELECT COALESCE(SUM(commission_cents),0) value FROM referrals WHERE referrer_user_id=?").get(user.id).value,reserved=db.prepare("SELECT COALESCE(SUM(amount_cents),0) value FROM affiliate_withdrawals WHERE user_id=? AND status IN ('pending','approved','paid')").get(user.id).value;if(!Number.isSafeInteger(amount)||amount<100)return json(res,422,{error:"Withdrawal must be at least $1.00."});if(amount>earned-reserved)return json(res,409,{error:"Withdrawal exceeds your available affiliate earnings."});if(!method||destination.length<4)return json(res,422,{error:"Enter a payment method and destination."});const timestamp=now(),id=publicId("AWW");db.prepare("INSERT INTO affiliate_withdrawals (public_id,user_id,amount_cents,method,destination,created_at,updated_at) VALUES (?,?,?,?,?,?,?)").run(id,user.id,amount,method,destination,timestamp,timestamp);return json(res,201,{message:"Affiliate withdrawal submitted for approval.",withdrawalId:id});
+  }
   if (req.method === "GET" && url.pathname === "/api/wallet") {
     const user=requireUser(req,res);if(!user)return;const wallet=db.prepare("SELECT * FROM wallets WHERE user_id=?").get(user.id);
     return json(res,200,{wallet:{currency:wallet.currency,availableCents:wallet.available_cents,pendingCents:wallet.pending_cents}});
@@ -374,6 +431,7 @@ async function api(req, res, url) {
       if(!update.changes)throw Object.assign(new Error("Insufficient available balance."),{status:409});
       const tx=db.prepare("INSERT INTO wallet_transactions (public_id,wallet_id,user_id,type,direction,amount_cents,fee_cents,currency,method,status,metadata_json,created_at,updated_at) VALUES (?,?,?,'investment','debit',?,?,?,'stock','confirmed',?,?,?)").run(transactionId,wallet.id,user.id,principal,fee,wallet.currency,JSON.stringify({assetType:"stock",symbol,shares}),timestamp,timestamp);
       db.prepare("INSERT INTO stock_orders (public_id,user_id,symbol,shares_micros,execution_price_cents,principal_cents,fee_cents,annual_roi_bps,duration_days,status,wallet_transaction_id,created_at,updated_at) VALUES (?,?,?,?,?,?,?,7000,?,'placed',?,?,?)").run(orderId,user.id,symbol,shares*1_000_000,priceCents,principal,fee,durationDays,tx.lastInsertRowid,timestamp,timestamp);
+      qualifyReferral(user.id,principal);
       db.exec("COMMIT");
     } catch(error) { db.exec("ROLLBACK");throw error; }
     audit(user.public_id,"placed_stock_order","stock_order",orderId,{symbol,shares,principal,durationDays},req);
@@ -387,7 +445,7 @@ async function api(req, res, url) {
     if(!plan)return json(res,404,{error:"Investment plan was not found."});if(!Number.isSafeInteger(amount)||amount<plan.minimum_cents)return json(res,422,{error:`Minimum investment is ${(plan.minimum_cents/100).toFixed(2)}.`});if(![7,30,90].includes(durationDays))return json(res,422,{error:"Select a valid investment duration."});
     const fee=Math.round(amount*.01),total=amount+fee,wallet=db.prepare("SELECT * FROM wallets WHERE user_id=?").get(user.id);if(wallet.available_cents<total)return json(res,409,{error:"Your account balance is insufficient for this investment. Please deposit funds and wait for admin confirmation."});
     const orderId=publicId("ORD"),transactionId=publicId("TXN"),timestamp=now(),units=Math.floor((amount/plan.nav_cents)*1_000_000);
-    db.exec("BEGIN IMMEDIATE");try{const update=db.prepare("UPDATE wallets SET available_cents=available_cents-?,version=version+1,updated_at=? WHERE id=? AND available_cents>=?").run(total,timestamp,wallet.id,total);if(!update.changes)throw Object.assign(new Error("Your account balance is insufficient for this investment. Please deposit funds and wait for admin confirmation."),{status:409});const tx=db.prepare("INSERT INTO wallet_transactions (public_id,wallet_id,user_id,type,direction,amount_cents,fee_cents,currency,method,status,created_at,updated_at) VALUES (?,?,?,'investment','debit',?,?,?,'wallet','confirmed',?,?)").run(transactionId,wallet.id,user.id,amount,fee,wallet.currency,timestamp,timestamp);db.prepare("INSERT INTO investment_orders (public_id,user_id,plan_id,amount_cents,fee_cents,units_micros,duration_days,status,wallet_transaction_id,created_at,updated_at) VALUES (?,?,?,?,?,?,?,'placed',?,?,?)").run(orderId,user.id,plan.id,amount,fee,units,durationDays,tx.lastInsertRowid,timestamp,timestamp);db.exec("COMMIT")}catch(e){db.exec("ROLLBACK");throw e}
+    db.exec("BEGIN IMMEDIATE");try{const update=db.prepare("UPDATE wallets SET available_cents=available_cents-?,version=version+1,updated_at=? WHERE id=? AND available_cents>=?").run(total,timestamp,wallet.id,total);if(!update.changes)throw Object.assign(new Error("Your account balance is insufficient for this investment. Please deposit funds and wait for admin confirmation."),{status:409});const tx=db.prepare("INSERT INTO wallet_transactions (public_id,wallet_id,user_id,type,direction,amount_cents,fee_cents,currency,method,status,created_at,updated_at) VALUES (?,?,?,'investment','debit',?,?,?,'wallet','confirmed',?,?)").run(transactionId,wallet.id,user.id,amount,fee,wallet.currency,timestamp,timestamp);db.prepare("INSERT INTO investment_orders (public_id,user_id,plan_id,amount_cents,fee_cents,units_micros,duration_days,status,wallet_transaction_id,created_at,updated_at) VALUES (?,?,?,?,?,?,?,'placed',?,?,?)").run(orderId,user.id,plan.id,amount,fee,units,durationDays,tx.lastInsertRowid,timestamp,timestamp);qualifyReferral(user.id,amount);db.exec("COMMIT")}catch(e){db.exec("ROLLBACK");throw e}
     audit(user.public_id,"placed_investment_order","investment_order",orderId,{amount,plan:plan.public_id,durationDays},req);return json(res,201,{message:"Your order has been placed.",orderId,roiPercent:70,durationDays});
   }
   if (req.method === "GET" && url.pathname === "/api/dashboard") {

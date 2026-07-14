@@ -4,7 +4,9 @@ const path = require("node:path");
 
 const dataDir = path.join(__dirname, "data");
 fs.mkdirSync(dataDir, { recursive: true });
-const db = new DatabaseSync(path.join(dataDir, "platform.sqlite"));
+const databasePath = process.env.DATABASE_PATH ? path.resolve(process.env.DATABASE_PATH) : path.join(dataDir, "platform.sqlite");
+fs.mkdirSync(path.dirname(databasePath), { recursive:true });
+const db = new DatabaseSync(databasePath);
 
 db.exec(`
   PRAGMA foreign_keys = ON;
@@ -186,12 +188,68 @@ db.exec(`
     created_at TEXT NOT NULL
   );
 
+  CREATE TABLE IF NOT EXISTS platform_settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS referrals (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    public_id TEXT NOT NULL UNIQUE,
+    referrer_user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+    referred_user_id INTEGER NOT NULL UNIQUE REFERENCES users(id) ON DELETE RESTRICT,
+    referral_code TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','successful','rejected')),
+    investment_status TEXT NOT NULL DEFAULT 'not_qualified' CHECK(investment_status IN ('not_qualified','qualified')),
+    qualifying_investment_cents INTEGER NOT NULL DEFAULT 0,
+    commission_cents INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    qualified_at TEXT,
+    UNIQUE(referrer_user_id,referred_user_id)
+  );
+
+  CREATE TABLE IF NOT EXISTS affiliates (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+    affiliate_id TEXT NOT NULL UNIQUE,
+    status TEXT NOT NULL DEFAULT 'inactive' CHECK(status IN ('inactive','active','suspended')),
+    activated_at TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS affiliate_withdrawals (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    public_id TEXT NOT NULL UNIQUE,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+    amount_cents INTEGER NOT NULL CHECK(amount_cents > 0),
+    method TEXT NOT NULL,
+    destination TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected','paid')),
+    admin_note TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS fraud_flags (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    reason TEXT NOT NULL,
+    details_json TEXT,
+    status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','reviewed','dismissed')),
+    created_at TEXT NOT NULL
+  );
+
   CREATE INDEX IF NOT EXISTS idx_sessions_token ON sessions(token_hash);
   CREATE INDEX IF NOT EXISTS idx_password_resets_token ON password_reset_tokens(token_hash);
   CREATE INDEX IF NOT EXISTS idx_notifications_recipient ON notifications(recipient_user_id,created_at DESC);
   CREATE INDEX IF NOT EXISTS idx_wallet_transactions_user ON wallet_transactions(user_id, created_at DESC);
   CREATE INDEX IF NOT EXISTS idx_investment_orders_user ON investment_orders(user_id, created_at DESC);
   CREATE INDEX IF NOT EXISTS idx_stock_orders_user ON stock_orders(user_id, created_at DESC);
+  CREATE INDEX IF NOT EXISTS idx_referrals_referrer ON referrals(referrer_user_id, created_at DESC);
+  CREATE INDEX IF NOT EXISTS idx_affiliate_withdrawals_user ON affiliate_withdrawals(user_id, created_at DESC);
+  CREATE UNIQUE INDEX IF NOT EXISTS idx_one_welcome_bonus_per_user ON wallet_transactions(user_id,reference) WHERE reference='Welcome Investment Bonus';
 `);
 
 const ensureColumn=(table,column,declaration)=>{
@@ -201,6 +259,25 @@ const ensureColumn=(table,column,declaration)=>{
 };
 ensureColumn("investment_orders","duration_days","INTEGER NOT NULL DEFAULT 30 CHECK(duration_days IN (7,30,90))");
 ensureColumn("stock_orders","duration_days","INTEGER NOT NULL DEFAULT 30 CHECK(duration_days IN (7,30,90))");
+ensureColumn("users","first_name","TEXT");
+ensureColumn("users","last_name","TEXT");
+ensureColumn("users","phone","TEXT");
+ensureColumn("users","referral_code","TEXT");
+ensureColumn("users","registration_ip","TEXT");
+db.exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_referral_code ON users(referral_code) WHERE referral_code IS NOT NULL");
+
+const settingDefaults = {
+  welcome_bonus_cents:"10000",
+  affiliate_membership_fee_cents:"5000",
+  referral_commission_bps:"1000",
+  referral_qualifying_investment_cents:"10000",
+  referrals_enabled:"1",
+  affiliate_program_enabled:"1"
+};
+const insertSetting=db.prepare("INSERT OR IGNORE INTO platform_settings (key,value,updated_at) VALUES (?,?,?)");
+for(const [key,value] of Object.entries(settingDefaults))insertSetting.run(key,value,new Date().toISOString());
+db.prepare("UPDATE users SET referral_code='REF-' || printf('%06d',id) WHERE referral_code IS NULL").run();
+db.prepare("INSERT OR IGNORE INTO affiliates (user_id,affiliate_id,status,created_at,updated_at) SELECT id,'AFF-' || public_id,'inactive',created_at,updated_at FROM users").run();
 
 // Keep customer-facing returns aligned with the advertised 70% term ROI.
 db.prepare("UPDATE investment_plans SET projected_return_bps=7000 WHERE projected_return_bps<>7000").run();
